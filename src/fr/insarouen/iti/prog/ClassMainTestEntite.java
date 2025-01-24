@@ -1,12 +1,17 @@
 package fr.insarouen.iti.prog;
 
-
 import fr.insarouen.iti.prog.aventure.elements.Entite;
-
 
 import fr.insarouen.iti.prog.aventure.Monde;
 
-
+/**
+ * La classe {@code ClassMainTestEntite} est une classe de test permettant de vérifier
+ * le bon fonctionnement de la classe {@link Entite}.
+ * 
+ * Elle crée un monde, puis deux entités dans ce monde. Elle teste l'accès aux informations des entités
+ * telles que leur nom et leur monde, ainsi que la méthode {@link Entite#equals(Object)} et la méthode 
+ * {@link Entite#toString()} pour vérifier leur bon fonctionnement.
+ */
 public class ClassMainTestEntite {
 
     public static void main(String[] args) {
