@@ -20,7 +20,11 @@ public class ClassMainTestObjet{
 
         Monde monde1= new Monde("monde1");
 
-        Objet objet1 = new Objet("objet1",monde1);
+        Objet objet1 = new Objet("objet1",monde1){
+            public boolean estDeplacable(){
+                return false;
+            }
+        };
 
         System.out.println(objet1.estDeplacable());
         System.out.println(objet1);

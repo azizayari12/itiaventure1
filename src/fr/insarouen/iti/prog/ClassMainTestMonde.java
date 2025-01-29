@@ -18,9 +18,9 @@ public class ClassMainTestMonde{
 
         Monde monde = new Monde("Monde1");
 
-        Entite entite1 = new Entite("entite1",monde);
+        Entite entite1 = new Entite("entite1",monde){};
 
-        Entite entite2 = new Entite("entite2",monde);
+        Entite entite2 = new Entite("entite2",monde){};
 
 
         System.out.println(monde.getNom());

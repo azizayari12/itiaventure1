@@ -1,0 +1,256 @@
+package fr.insarouen.iti.prog.aventure.elements.structure;
+
+import fr.insarouen.iti.prog.aventure.Monde;
+
+import fr.insarouen.iti.prog.aventure.elements.objets.Objet;
+
+
+import fr.insarouen.iti.prog.aventure.elements.vivants.Vivant;
+
+
+
+
+
+
+public class Piece extends ElementStructurel {
+
+    private Objet[] objets;
+    private Vivant[] vivants;
+
+    public Piece (String nom, Monde monde){
+
+        super(nom,monde);
+        this.objets=new Objet[0];
+        this.vivants=new Vivant[0];
+    }
+
+    public boolean contientObjet(Objet objet){
+
+        int i = 0;
+        boolean res = false;
+        while (i<this.objets.length && !(res)){
+            if (this.objets[i].equals(objet)){
+                res = true;
+            }else{
+                i++;
+            }
+        }
+        return res;
+    }
+
+    public boolean contientObjet(String nomObjet){
+
+        int i = 0;
+        boolean res = false;
+        while (i<this.objets.length && !(res)){
+            if (this.objets[i].getNom().equals(nomObjet)){
+                res = true;
+            }else{
+                i++;
+            }
+        }
+        return res;
+    }
+
+    public void deposer(Objet objet){
+
+        int len = this.objets.length;
+        Objet[] new_objets = new Objet[len+1];
+        for (int i=0; i<len; i++){
+            new_objets[i] = this.objets[i];
+        }
+        new_objets[len] = objet;
+        this.objets = new_objets;
+        
+    }
+
+
+    public Objet retirer(Objet objet){
+
+        Objet objet_ret = null;
+        if (this.objets.length >0 && this.contientObjet(objet)){
+            
+            boolean trouve = false;
+            Objet[] new_objets= new Objet[this.objets.length-1];
+
+            for (int i=0; i<this.objets.length ;i++){
+
+                if (!this.objets[i].equals(objet)){
+                    if (!trouve){
+                        new_objets[i]=this.objets[i];
+                    }else{
+                        new_objets[i-1] = this.objets[i];
+                    }
+
+                }else{
+                    objet_ret = this.objets[i];
+                    trouve=true;
+                }
+            }
+        this.objets = new_objets;
+        }
+        return objet_ret;  
+
+    }
+
+
+
+    public Objet retirer(String nom){
+
+        Objet objet_ret = null;
+        if (this.objets.length >0 && this.contientObjet(nom)){
+            
+            boolean trouve = false;
+            Objet[] new_objets= new Objet[this.objets.length-1];
+
+            for (int i=0; i<this.objets.length ;i++){
+
+                if (!this.objets[i].getNom().equals(nom)){
+                    if (!trouve){
+                        new_objets[i]=this.objets[i];
+                    }else{
+                        new_objets[i-1] = this.objets[i];
+                    }
+
+                }else{
+                    objet_ret = this.objets[i];
+                    trouve=true;
+                }
+            }
+        this.objets = new_objets;
+        }
+        return objet_ret;  
+
+    }
+
+
+
+    public Objet[] getObjets(){
+        Objet[] o = this.objets.clone();
+        return o;
+    }
+
+
+    public boolean contientVivant (Vivant vivant){
+        
+        int i = 0;
+        boolean res = false;
+        while (i<this.vivants.length && !(res)){
+            if (this.vivants[i].equals(vivant)){
+                res = true;
+            }else{
+                i++;
+            }
+        }
+        return res;
+    
+    }
+
+    public boolean contientVivant (String nomVivant){
+        
+        int i = 0;
+        boolean res = false;
+        while (i<this.vivants.length && !(res)){
+            if (this.vivants[i].getNom().equals(nomVivant)){
+                res = true;
+            }else{
+                i++;
+            }
+        }
+        return res;
+    
+    }
+
+
+    public void entrer(Vivant vivant){
+
+        int len = this.vivants.length;
+        Vivant[] new_vivants = new Vivant[len+1];
+        for (int i=0; i<len; i++){
+            new_vivants[i] = this.vivants[i];
+        }
+        new_vivants[len] = vivant;
+        this.vivants = new_vivants;
+
+    }
+
+    public Vivant sortir(Vivant vivant){
+
+        Vivant vivant_ret = null;
+        if (this.vivants.length >0 && this.contientVivant(vivant)){
+            
+            boolean trouve = false;
+            Vivant[] new_vivants= new Vivant[this.vivants.length-1];
+
+            for (int i=0; i<this.vivants.length ;i++){
+
+                if (!this.vivants[i].equals(vivant)){
+                    if (!trouve){
+                        new_vivants[i]=this.vivants[i];
+                    }else{
+                        new_vivants[i-1] = this.vivants[i];
+                    }
+
+                }else{
+                    vivant_ret = this.vivants[i];
+                    trouve=true;
+                }
+            }
+        this.vivants = new_vivants;
+        }
+        return vivant_ret;  
+
+    }
+
+    public Vivant sortir(String nomVivant) {
+
+
+        Vivant vivant_ret = null;
+        if (this.vivants.length >0 && this.contientVivant(nomVivant)){
+            
+            boolean trouve = false;
+            Vivant[] new_vivants= new Vivant[this.vivants.length-1];
+
+            for (int i=0; i<this.vivants.length ;i++){
+
+                if (!this.vivants[i].getNom().equals(nomVivant)){
+                    if (!trouve){
+                        new_vivants[i]=this.vivants[i];
+                    }else{
+                        new_vivants[i-1] = this.vivants[i];
+                    }
+
+                }else{
+                    vivant_ret = this.vivants[i];
+                    trouve=true;
+                }
+            }
+        this.vivants = new_vivants;
+        }
+        return vivant_ret;  
+    }
+
+    public Vivant[] getVivants(){
+        Vivant[] v = this.vivants.clone();
+        return v;
+    }
+
+
+    public String toString(){
+
+        String ch1="";
+        for (int i=0 ; i<this.objets.length;i++){
+            ch1=ch1+" "+this.objets[i].toString();
+        }
+        String ch2="";
+        for (int i=0 ; i<this.vivants.length;i++){
+            ch2=ch2+" "+this.vivants[i].toString() ;
+        }
+
+        return String.format("%s : %s | %s",super.toString(),ch1,ch2);
+
+    }
+
+
+
+}

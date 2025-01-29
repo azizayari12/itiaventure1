@@ -13,7 +13,7 @@ import fr.insarouen.iti.prog.aventure.Monde;
  * comme des pièces, des portes, etc. Cependant, cette classe ne définit pas encore de
  * comportement spécifique pour ces éléments ; elle sert de base pour les sous-classes.
  */
-public class ElementStructurel extends Entite{
+public abstract class ElementStructurel extends Entite{
 
     //attributs
 

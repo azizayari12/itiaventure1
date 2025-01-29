@@ -8,7 +8,7 @@ import fr.insarouen.iti.prog.aventure.Monde;
  * Elle permet d'obtenir des informations sur cette entité et de la comparer à d'autres entités.
  */
 
-public class Entite{
+public abstract class Entite{
    
 
     //attributs

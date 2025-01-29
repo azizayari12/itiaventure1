@@ -12,7 +12,7 @@ import fr.insarouen.iti.prog.aventure.elements.Entite;
  * Cette classe permet de définir les caractéristiques d'un objet dans le jeu et de savoir s'il est
  * déplaçable ou non.
  */
-public class Objet extends Entite {
+public abstract class Objet extends Entite {
 
     //attributs
 
@@ -34,9 +34,8 @@ public class Objet extends Entite {
      * 
      * @return {@code false} car par défaut les objets ne sont pas déplaçables.
      */
-    public boolean estDeplacable(){
-        return false; 
-    }
+    public abstract boolean estDeplacable();
+    
 
     /**
      * Retourne une représentation sous forme de chaîne de caractères de l'objet.

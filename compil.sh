@@ -1,0 +1,36 @@
+javac -classpath ./classes -sourcepath ./src -d ./classes ./src/fr/insarouen/iti/prog/aventure/elements/Entite.java
+
+javac -classpath ./classes -sourcepath ./src -d ./classes ./src/fr/insarouen/iti/prog/aventure/elements/Etat.java
+
+javac -classpath ./classes -sourcepath ./src -d ./classes ./src/fr/insarouen/iti/prog/aventure/elements/objets/Objet.java
+
+javac -classpath ./classes -sourcepath ./src -d ./classes ./src/fr/insarouen/iti/prog/aventure/elements/objets/PiedDeBiche.java
+
+javac -classpath ./classes -sourcepath ./src -d ./classes ./src/fr/insarouen/iti/prog/aventure/elements/structure/ElementStructurel.java
+
+javac -classpath ./classes -sourcepath ./src -d ./classes ./src/fr/insarouen/iti/prog/aventure/Monde.java
+
+javac -classpath ./classes -sourcepath ./src -d ./classes ./src/fr/insarouen/iti/prog/aventure/EtatDuJeu.java
+
+javac -classpath ./classes -sourcepath ./src -d ./classes ./src/fr/insarouen/iti/prog/ClassMainTestEntite.java
+
+javac -classpath ./classes -sourcepath ./src -d ./classes ./src/fr/insarouen/iti/prog/ClassMainTestObjet.java
+
+javac -classpath ./classes -sourcepath ./src -d ./classes ./src/fr/insarouen/iti/prog/ClassMainTestMonde.java
+
+javac -classpath ./classes -sourcepath ./src -d ./classes ./src/fr/insarouen/iti/prog/ClassMainTestElementStructurel.java
+
+javac -classpath ./classes -sourcepath ./src -d ./classes ./src/fr/insarouen/iti/prog/ClassMainTestPiedDeBiche.java
+
+javac -classpath ./classes -sourcepath ./src -d ./classes ./src/fr/insarouen/iti/prog/aventure/elements/structure/Piece.java
+
+javac -classpath ./classes -sourcepath ./src -d ./classes ./src/fr/insarouen/iti/prog/aventure/elements/vivants/Vivant.java
+
+javac -classpath ./classes -sourcepath ./src -d ./classes ./src/fr/insarouen/iti/prog/ClassMainTestVivantEtPiece.java
+
+
+
+
+
+
+

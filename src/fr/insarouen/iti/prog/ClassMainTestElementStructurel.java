@@ -21,7 +21,7 @@ public class ClassMainTestElementStructurel{
         Monde monde1= new Monde("monde1");
 
         // Création d'un élément structurel dans le monde
-        ElementStructurel eltstrct1 = new ElementStructurel("eltstrct1",monde1);
+        ElementStructurel eltstrct1 = new ElementStructurel("eltstrct1",monde1){};
 
         // Affichage de l'élément structurel
         System.out.println(eltstrct1);
