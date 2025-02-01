@@ -6,7 +6,10 @@ import fr.insarouen.iti.prog.aventure.Monde;
 import fr.insarouen.iti.prog.aventure.elements.structure.Piece;
 import fr.insarouen.iti.prog.aventure.elements.objets.Objet;
 
-
+/**
+ * La classe Vivant représente un être vivant dans le monde du jeu.
+ * Un vivant possède des points de vie, des points de force, une position dans une pièce et peut porter des objets.
+ */
 
 public class Vivant extends Entite{
 
@@ -14,6 +17,18 @@ public class Vivant extends Entite{
     private int pointForce;
     private Piece piece;
     private Objet[] objet;
+
+    /**
+     * Constructeur de la classe Vivant. 
+     * Ajoute le vivant dans la pièce où il se trouve.
+     *
+     * @param nom       Le nom du vivant.
+     * @param monde     Le monde dans lequel le vivant existe.
+     * @param pointVie  Les points de vie du vivant.
+     * @param pointForce Les points de force du vivant.
+     * @param piece     La pièce où se trouve le vivant.
+     * @param objet     Les objets que le vivant possède.
+     */
 
     public Vivant (String nom, Monde monde, int pointVie, int pointForce, Piece piece, Objet... objet){
         super(nom,monde);
@@ -24,6 +39,12 @@ public class Vivant extends Entite{
         this.objet = objet;
     }
 
+    /**
+     * Permet au vivant de prendre un objet présent dans la pièce.
+     * Cet objet n'apparait plus dans la pièce.
+     *
+     * @param objet L'objet à prendre.
+     */
 
     public void prendre(Objet objet){
         int len = this.objet.length;
@@ -35,6 +56,13 @@ public class Vivant extends Entite{
         this.objet = new_objet;
     }
 
+    /**
+     * Permet au vivant de prendre un objet présent dans la pièce par son nom.
+     * Cet objet n'apparait plus dans la pièce.
+     *
+     * @param nom Le nom de l'objet à prendre.
+     */
+
     public void prendre(String nom){
         int len = this.objet.length;
         Objet[] new_objet = new Objet[len+1];
@@ -45,6 +73,13 @@ public class Vivant extends Entite{
         this.objet = new_objet;
         
     }
+
+    /**
+     * Permet au vivant de déposer un objet dans la pièce actuelle.
+     * L'objet n'apparait plus sur le vivant mais apparait dans la pièce.
+     *
+     * @param objet L'objet à déposer.
+     */    
 
     public void deposer(Objet objet){
 
@@ -72,6 +107,13 @@ public class Vivant extends Entite{
 
     }
 
+    /**
+     * Permet au vivant de déposer un objet dans la pièce actuelle par son nom.
+     * L'objet n'apparait plus sur le vivant mais apparait dans la pièce.
+     *
+     * @param nom Le nom de l'objet à déposer.
+     */    
+
     public void deposer(String nom){
         if (this.objet.length >0 && this.getObjet(nom) != null){
             
@@ -96,6 +138,13 @@ public class Vivant extends Entite{
         } 
     }
 
+    /**
+     * Retourne un objet possédé par le vivant à partir de son nom.
+     *
+     * @param nomObjet Le nom de l'objet recherché.
+     * @return L'objet correspondant ou null s'il n'est pas trouvé.
+     */
+
     public Objet getObjet( String nomObjet ){
         
         Objet obj=null;
@@ -115,11 +164,24 @@ public class Vivant extends Entite{
         return obj;
     }
 
+    /**
+     * Retourne la liste des objets possédés par le vivant.
+     *
+     * @return Un tableau des objets possédés.
+     */
+
     public Objet[] getObjets(){
         
         Objet[] o = this.objet.clone();
         return o;
     }
+
+    /**
+     * Vérifie si le vivant possède un objet donné.
+     *
+     * @param objet L'objet à vérifier.
+     * @return true si l'objet est possédé, sinon false.
+     */
 
     public boolean possede(Objet objet){
         int i = 0;
@@ -133,6 +195,12 @@ public class Vivant extends Entite{
         }
         return res;
     }
+
+    /**
+     * Retourne une représentation textuelle du vivant.
+     *
+     * @return Une chaîne décrivant le vivant.
+     */
    
     public String toString(){
         String ch1="";

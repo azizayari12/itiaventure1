@@ -1,21 +1,26 @@
 package fr.insarouen.iti.prog.aventure.elements.structure;
 
 import fr.insarouen.iti.prog.aventure.Monde;
-
 import fr.insarouen.iti.prog.aventure.elements.objets.Objet;
-
-
 import fr.insarouen.iti.prog.aventure.elements.vivants.Vivant;
 
-
-
-
-
+/**
+ * La classe Piece représente une pièce dans le monde du jeu.
+ * Une pièce contient des objets et des vivants qui peuvent y entrer ou en sortir.
+ */
 
 public class Piece extends ElementStructurel {
 
     private Objet[] objets;
     private Vivant[] vivants;
+
+    /**
+     * Constructeur de la classe Piece.
+     * Initialise des tableaux de vivants et d'objets vides.
+     *
+     * @param nom   Le nom de la pièce.
+     * @param monde Le monde auquel appartient la pièce.
+     */
 
     public Piece (String nom, Monde monde){
 
@@ -23,6 +28,13 @@ public class Piece extends ElementStructurel {
         this.objets=new Objet[0];
         this.vivants=new Vivant[0];
     }
+
+    /**
+     * Vérifie si un objet est présent dans la pièce.
+     *
+     * @param objet L'objet à rechercher.
+     * @return true si l'objet est présent, sinon false.
+     */
 
     public boolean contientObjet(Objet objet){
 
@@ -38,6 +50,13 @@ public class Piece extends ElementStructurel {
         return res;
     }
 
+    /**
+     * Vérifie si un objet portant un nom spécifique est présent dans la pièce.
+     *
+     * @param nomObjet Le nom de l'objet recherché.
+     * @return true si un objet avec ce nom est présent, sinon false.
+     */
+
     public boolean contientObjet(String nomObjet){
 
         int i = 0;
@@ -52,6 +71,12 @@ public class Piece extends ElementStructurel {
         return res;
     }
 
+    /**
+     * Dépose un objet dans la pièce.
+     *
+     * @param objet L'objet à déposer.
+     */    
+
     public void deposer(Objet objet){
 
         int len = this.objets.length;
@@ -64,6 +89,12 @@ public class Piece extends ElementStructurel {
         
     }
 
+    /**
+     * Retire un objet de la pièce.
+     *
+     * @param objet L'objet à retirer.
+     * @return L'objet retiré ou null s'il n'est pas trouvé.
+     */
 
     public Objet retirer(Objet objet){
 
@@ -93,7 +124,12 @@ public class Piece extends ElementStructurel {
 
     }
 
-
+    /**
+     * Retire un objet de la pièce par son nom.
+     *
+     * @param nom Le nom de l'objet à retirer.
+     * @return L'objet retiré ou null s'il n'est pas trouvé.
+     */
 
     public Objet retirer(String nom){
 
@@ -123,13 +159,23 @@ public class Piece extends ElementStructurel {
 
     }
 
-
+    /**
+     * Retourne tous les objets présents dans la pièce.
+     *
+     * @return Un tableau des objets de la pièce.
+     */
 
     public Objet[] getObjets(){
         Objet[] o = this.objets.clone();
         return o;
     }
 
+    /**
+     * Vérifie si un vivant est présent dans la pièce.
+     *
+     * @param vivant Le vivant à rechercher.
+     * @return true si le vivant est présent, sinon false.
+     */
 
     public boolean contientVivant (Vivant vivant){
         
@@ -146,6 +192,13 @@ public class Piece extends ElementStructurel {
     
     }
 
+    /**
+     * Vérifie si un vivant portant un nom spécifique est présent dans la pièce.
+     *
+     * @param nomVivant Le nom du vivant recherché.
+     * @return true si un vivant avec ce nom est présent, sinon false.
+     */
+
     public boolean contientVivant (String nomVivant){
         
         int i = 0;
@@ -161,6 +214,11 @@ public class Piece extends ElementStructurel {
     
     }
 
+    /**
+     * Ajoute un vivant à la pièce.
+     *
+     * @param vivant Le vivant à ajouter.
+     */
 
     public void entrer(Vivant vivant){
 
@@ -173,6 +231,14 @@ public class Piece extends ElementStructurel {
         this.vivants = new_vivants;
 
     }
+
+
+    /**
+     * Retire un vivant de la pièce.
+     *
+     * @param vivant Le vivant à retirer.
+     * @return Le vivant retiré ou null s'il n'est pas trouvé.
+     */
 
     public Vivant sortir(Vivant vivant){
 
@@ -202,6 +268,13 @@ public class Piece extends ElementStructurel {
 
     }
 
+    /**
+     * Retire un vivant de la pièce par son nom.
+     *
+     * @param nomVivant Le nom du vivant à retirer.
+     * @return Le vivant retiré ou null s'il n'est pas trouvé.
+     */    
+
     public Vivant sortir(String nomVivant) {
 
 
@@ -230,11 +303,23 @@ public class Piece extends ElementStructurel {
         return vivant_ret;  
     }
 
+    /**
+     * Retourne tous les vivants présents dans la pièce.
+     *
+     * @return Un tableau des vivants présents.
+     */
+
     public Vivant[] getVivants(){
         Vivant[] v = this.vivants.clone();
         return v;
     }
 
+
+    /**
+     * Retourne une représentation textuelle de la pièce.
+     *
+     * @return Une chaîne décrivant la pièce.
+     */
 
     public String toString(){
 
