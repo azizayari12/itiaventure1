@@ -4,6 +4,9 @@ import fr.insarouen.iti.prog.aventure.elements.Entite;
 
 import fr.insarouen.iti.prog.aventure.Monde;
 
+import fr.insarouen.iti.prog.aventure.NomDEntiteDejaUtiliseDansLeMondeException;
+import fr.insarouen.iti.prog.aventure.EntiteDejaDansUnAutreMondeException;
+
 /**
  * La classe {@code ElementStructurel} représente un élément structurel dans le monde du jeu.
  * Elle hérite de la classe {@link Entite}, ce qui signifie qu'un élément structurel a un nom et
@@ -24,7 +27,7 @@ public abstract class ElementStructurel extends Entite{
      * @param nom Le nom de l'élément structurel.
      * @param monde Le monde auquel l'élément structurel appartient.
      */
-    public ElementStructurel(String nom, Monde monde){
+    public ElementStructurel(String nom, Monde monde) throws NomDEntiteDejaUtiliseDansLeMondeException, EntiteDejaDansUnAutreMondeException{
 
         super(nom,monde);
     }

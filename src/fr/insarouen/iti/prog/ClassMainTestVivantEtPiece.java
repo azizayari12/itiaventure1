@@ -5,11 +5,18 @@ import fr.insarouen.iti.prog.aventure.Monde;
 import fr.insarouen.iti.prog.aventure.elements.structure.Piece;
 import fr.insarouen.iti.prog.aventure.elements.objets.Objet;
 import fr.insarouen.iti.prog.aventure.elements.vivants.Vivant;
+import fr.insarouen.iti.prog.aventure.NomDEntiteDejaUtiliseDansLeMondeException;
+import fr.insarouen.iti.prog.aventure.EntiteDejaDansUnAutreMondeException;
+import fr.insarouen.iti.prog.aventure.elements.structure.ObjetAbsentDeLaPieceException;
+import fr.insarouen.iti.prog.aventure.elements.structure.VivantAbsentDeLaPieceException;
+import fr.insarouen.iti.prog.aventure.elements.vivants.ObjetNonPossedeParLeVivantException;
+
+
 
 public class ClassMainTestVivantEtPiece{
 
     public static void main(String[] args) {
-
+        try{
         Monde monde1 = new Monde("monde1");
 
         Objet objet1 = new Objet("objet1", monde1){
@@ -120,7 +127,23 @@ public class ClassMainTestVivantEtPiece{
         objet_dans_piece1 = piece1.getObjets();
         for (int i=0; i<piece1.getObjets().length; i++){
             System.out.println(objet_dans_piece1[i]);
+        }    
+        }catch (NomDEntiteDejaUtiliseDansLeMondeException e){
+            e.printStackTrace();
         }
+        catch (EntiteDejaDansUnAutreMondeException e){
+            e.printStackTrace();            
+        }
+        catch (ObjetAbsentDeLaPieceException e){
+            e.printStackTrace();
+        }
+        catch (VivantAbsentDeLaPieceException e){
+            e.printStackTrace();
+        }
+        catch (ObjetNonPossedeParLeVivantException e){
+            e.printStackTrace();
+        }
+        
 
 
 

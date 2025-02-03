@@ -70,7 +70,13 @@ public class Monde{
      * 
      * @param entite L'entité à ajouter au monde (on cosidère que l'utilisateur n'ajoute pas deux fois la même entité).
      */
-    public void ajouterEntite( Entite entite){
+    public void ajouterEntite( Entite entite) throws NomDEntiteDejaUtiliseDansLeMondeException, EntiteDejaDansUnAutreMondeException{
+        if (this.getEntite(entite.getNom()) != null){
+            throw new NomDEntiteDejaUtiliseDansLeMondeException("L'entite existe deja dans le monde.");
+        }
+        if (entite.getMonde().getNom() != this.getNom()){
+            throw new EntiteDejaDansUnAutreMondeException("L'entite existe deja dans un autre monde.");
+        }
         int len = this.entites.length;
         Entite[] new_entites = new Entite[len+1];
         for (int i=0; i<len; i++){

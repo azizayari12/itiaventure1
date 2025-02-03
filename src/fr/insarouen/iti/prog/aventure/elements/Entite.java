@@ -1,6 +1,8 @@
 package fr.insarouen.iti.prog.aventure.elements;
 
 import fr.insarouen.iti.prog.aventure.Monde;
+import fr.insarouen.iti.prog.aventure.NomDEntiteDejaUtiliseDansLeMondeException;
+import fr.insarouen.iti.prog.aventure.EntiteDejaDansUnAutreMondeException;
 
 /**
  * La classe {@code Entite} représente une entité dans un monde.
@@ -28,10 +30,16 @@ public abstract class Entite{
      * @param nom Le nom de l'entité
      * @param monde Le monde auquel appartient l'entite
      */
-    public Entite( String nom, Monde monde){
+    public Entite( String nom, Monde monde) throws NomDEntiteDejaUtiliseDansLeMondeException, EntiteDejaDansUnAutreMondeException{
         this.monde = monde;
         this.nom = nom;
-        this.monde.ajouterEntite(this);
+        try{
+        this.monde.ajouterEntite(this);            
+        }catch (EntiteDejaDansUnAutreMondeException e){
+            throw new Error("Ne devrait pas arriver",e);
+        }
+
+
         
     }
 

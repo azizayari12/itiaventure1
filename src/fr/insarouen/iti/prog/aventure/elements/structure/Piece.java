@@ -1,28 +1,23 @@
 package fr.insarouen.iti.prog.aventure.elements.structure;
 
 import fr.insarouen.iti.prog.aventure.Monde;
+
 import fr.insarouen.iti.prog.aventure.elements.objets.Objet;
+
+
 import fr.insarouen.iti.prog.aventure.elements.vivants.Vivant;
 
-/**
- * La classe Piece représente une pièce dans le monde du jeu.
- * Une pièce contient des objets et des vivants qui peuvent y entrer ou en sortir.
- */
+import fr.insarouen.iti.prog.aventure.NomDEntiteDejaUtiliseDansLeMondeException;
+import fr.insarouen.iti.prog.aventure.EntiteDejaDansUnAutreMondeException;
+
+
 
 public class Piece extends ElementStructurel {
 
     private Objet[] objets;
     private Vivant[] vivants;
 
-    /**
-     * Constructeur de la classe Piece.
-     * Initialise des tableaux de vivants et d'objets vides.
-     *
-     * @param nom   Le nom de la pièce.
-     * @param monde Le monde auquel appartient la pièce.
-     */
-
-    public Piece (String nom, Monde monde){
+    public Piece (String nom, Monde monde) throws NomDEntiteDejaUtiliseDansLeMondeException, EntiteDejaDansUnAutreMondeException{
 
         super(nom,monde);
         this.objets=new Objet[0];
@@ -96,9 +91,12 @@ public class Piece extends ElementStructurel {
      * @return L'objet retiré ou null s'il n'est pas trouvé.
      */
 
-    public Objet retirer(Objet objet){
+    public Objet retirer(Objet objet) throws ObjetAbsentDeLaPieceException{
 
         Objet objet_ret = null;
+        if (!this.contientObjet(objet)){
+            throw new ObjetAbsentDeLaPieceException("L'objet n'est pas présent dans la pièce.");
+        }
         if (this.objets.length >0 && this.contientObjet(objet)){
             
             boolean trouve = false;
@@ -131,9 +129,12 @@ public class Piece extends ElementStructurel {
      * @return L'objet retiré ou null s'il n'est pas trouvé.
      */
 
-    public Objet retirer(String nom){
+    public Objet retirer(String nom) throws ObjetAbsentDeLaPieceException{
 
         Objet objet_ret = null;
+        if (!this.contientObjet(nom)){
+            throw new ObjetAbsentDeLaPieceException("L'objet n'est pas présent dans la pièce.");
+        }
         if (this.objets.length >0 && this.contientObjet(nom)){
             
             boolean trouve = false;
@@ -220,7 +221,7 @@ public class Piece extends ElementStructurel {
      * @param vivant Le vivant à ajouter.
      */
 
-    public void entrer(Vivant vivant){
+    public void entrer(Vivant vivant) {
 
         int len = this.vivants.length;
         Vivant[] new_vivants = new Vivant[len+1];
@@ -240,9 +241,12 @@ public class Piece extends ElementStructurel {
      * @return Le vivant retiré ou null s'il n'est pas trouvé.
      */
 
-    public Vivant sortir(Vivant vivant){
+    public Vivant sortir(Vivant vivant) throws VivantAbsentDeLaPieceException{
 
         Vivant vivant_ret = null;
+        if (!this.contientVivant(vivant)){
+            throw new VivantAbsentDeLaPieceException("le vivant n'est pas dans la pièce.");
+        }
         if (this.vivants.length >0 && this.contientVivant(vivant)){
             
             boolean trouve = false;
@@ -275,10 +279,14 @@ public class Piece extends ElementStructurel {
      * @return Le vivant retiré ou null s'il n'est pas trouvé.
      */    
 
-    public Vivant sortir(String nomVivant) {
+    public Vivant sortir(String nomVivant) throws VivantAbsentDeLaPieceException {
 
 
         Vivant vivant_ret = null;
+        if (!this.contientVivant(nomVivant)){
+            throw new VivantAbsentDeLaPieceException("le vivant n'est pas dans la pièce.");
+        }
+
         if (this.vivants.length >0 && this.contientVivant(nomVivant)){
             
             boolean trouve = false;

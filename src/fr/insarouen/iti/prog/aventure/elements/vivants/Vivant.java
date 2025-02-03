@@ -5,6 +5,9 @@ import fr.insarouen.iti.prog.aventure.elements.Entite;
 import fr.insarouen.iti.prog.aventure.Monde;
 import fr.insarouen.iti.prog.aventure.elements.structure.Piece;
 import fr.insarouen.iti.prog.aventure.elements.objets.Objet;
+import fr.insarouen.iti.prog.aventure.NomDEntiteDejaUtiliseDansLeMondeException;
+import fr.insarouen.iti.prog.aventure.EntiteDejaDansUnAutreMondeException;
+import fr.insarouen.iti.prog.aventure.elements.structure.ObjetAbsentDeLaPieceException;
 
 /**
  * La classe Vivant représente un être vivant dans le monde du jeu.
@@ -30,7 +33,7 @@ public class Vivant extends Entite{
      * @param objet     Les objets que le vivant possède.
      */
 
-    public Vivant (String nom, Monde monde, int pointVie, int pointForce, Piece piece, Objet... objet){
+    public Vivant (String nom, Monde monde, int pointVie, int pointForce, Piece piece, Objet... objet) throws NomDEntiteDejaUtiliseDansLeMondeException, EntiteDejaDansUnAutreMondeException{
         super(nom,monde);
         this.pointVie = pointVie;
         this.pointForce = pointForce;
@@ -46,7 +49,7 @@ public class Vivant extends Entite{
      * @param objet L'objet à prendre.
      */
 
-    public void prendre(Objet objet){
+    public void prendre(Objet objet) throws ObjetAbsentDeLaPieceException{
         int len = this.objet.length;
         Objet[] new_objet = new Objet[len+1];
         for (int i=0; i<len; i++){
@@ -63,7 +66,7 @@ public class Vivant extends Entite{
      * @param nom Le nom de l'objet à prendre.
      */
 
-    public void prendre(String nom){
+    public void prendre(String nom) throws ObjetAbsentDeLaPieceException{
         int len = this.objet.length;
         Objet[] new_objet = new Objet[len+1];
         for (int i=0; i<len; i++){
@@ -81,7 +84,11 @@ public class Vivant extends Entite{
      * @param objet L'objet à déposer.
      */    
 
-    public void deposer(Objet objet){
+    public void deposer(Objet objet) throws ObjetNonPossedeParLeVivantException{
+        
+        if (!this.possede(objet)){
+            throw new ObjetNonPossedeParLeVivantException("le vivant ne possede pas l'objet en question.");
+        }
 
         if (this.objet.length >0 && this.possede(objet)){
             
@@ -114,7 +121,11 @@ public class Vivant extends Entite{
      * @param nom Le nom de l'objet à déposer.
      */    
 
-    public void deposer(String nom){
+    public void deposer(String nom) throws ObjetNonPossedeParLeVivantException{
+        if (this.getObjet(nom)==null){
+            throw new ObjetNonPossedeParLeVivantException("le vivant ne possede pas l'objet en question.");
+        }
+
         if (this.objet.length >0 && this.getObjet(nom) != null){
             
             boolean trouve = false;
@@ -195,6 +206,14 @@ public class Vivant extends Entite{
         }
         return res;
     }
+
+    public void setPiece(Piece piece){
+        this.piece = piece;
+    } 
+
+    public Piece getPiece(){
+        return this.piece;
+    }   
 
     /**
      * Retourne une représentation textuelle du vivant.

@@ -2,6 +2,8 @@ package fr.insarouen.iti.prog.aventure.elements.objets;
 
 import fr.insarouen.iti.prog.aventure.Monde;
 
+import fr.insarouen.iti.prog.aventure.NomDEntiteDejaUtiliseDansLeMondeException;
+import fr.insarouen.iti.prog.aventure.EntiteDejaDansUnAutreMondeException;
 /**
  * La classe {@code PiedDeBiche} représente un pied-de-biche dans le jeu. Elle hérite de la classe
  * {@link Objet} et redéfinit certaines fonctionnalités spécifiques à cet objet.
@@ -20,7 +22,7 @@ public class PiedDeBiche extends Objet{
      * @param nom Le nom du pied-de-biche.
      * @param monde Le monde auquel le pied-de-biche appartient.
      */
-    public PiedDeBiche(String nom, Monde monde){
+    public PiedDeBiche(String nom, Monde monde) throws NomDEntiteDejaUtiliseDansLeMondeException, EntiteDejaDansUnAutreMondeException{
         super(nom,monde);
         
     }

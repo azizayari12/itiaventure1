@@ -7,6 +7,8 @@ import fr.insarouen.iti.prog.aventure.elements.objets.Objet;
 import fr.insarouen.iti.prog.aventure.elements.Entite;
 
 import fr.insarouen.iti.prog.aventure.Monde;
+import fr.insarouen.iti.prog.aventure.NomDEntiteDejaUtiliseDansLeMondeException;
+import fr.insarouen.iti.prog.aventure.EntiteDejaDansUnAutreMondeException;
 
 /**
  * La classe {@code ClassMainTestPiedDeBiche} est une classe de test permettant de vérifier
@@ -19,13 +21,20 @@ import fr.insarouen.iti.prog.aventure.Monde;
 public class ClassMainTestPiedDeBiche{
 
     public static void main(String[] args) {
-
+        try{
         Monde monde1= new Monde("monde1");
 
         PiedDeBiche pdb1 = new PiedDeBiche("pdb1",monde1);
 
         System.out.println(pdb1.estDeplacable());
-        System.out.println(pdb1);
+        System.out.println(pdb1);            
+        }catch (NomDEntiteDejaUtiliseDansLeMondeException e){
+            e.printStackTrace();
+        }
+        catch (EntiteDejaDansUnAutreMondeException e){
+            e.printStackTrace();            
+        }
+
 
     }
 

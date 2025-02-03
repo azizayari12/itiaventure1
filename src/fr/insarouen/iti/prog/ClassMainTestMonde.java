@@ -3,6 +3,8 @@ package fr.insarouen.iti.prog;
 import fr.insarouen.iti.prog.aventure.elements.Entite;
 
 import fr.insarouen.iti.prog.aventure.Monde;
+import fr.insarouen.iti.prog.aventure.NomDEntiteDejaUtiliseDansLeMondeException;
+import fr.insarouen.iti.prog.aventure.EntiteDejaDansUnAutreMondeException;
 
 /**
  * La classe {@code ClassMainTestMonde} est une classe de test permettant de vérifier
@@ -15,7 +17,7 @@ import fr.insarouen.iti.prog.aventure.Monde;
 public class ClassMainTestMonde{
 
     public static void main(String[] args) {
-
+        try{
         Monde monde = new Monde("Monde1");
 
         Entite entite1 = new Entite("entite1",monde){};
@@ -25,7 +27,14 @@ public class ClassMainTestMonde{
 
         System.out.println(monde.getNom());
         System.out.println(monde.getEntite("entite3"));
-        System.out.println(monde);
+        System.out.println(monde);            
+        }catch (NomDEntiteDejaUtiliseDansLeMondeException e){
+            e.printStackTrace();
+        }
+        catch (EntiteDejaDansUnAutreMondeException e){
+            e.printStackTrace();            
+        }
+
 
     }
 

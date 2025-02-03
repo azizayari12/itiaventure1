@@ -4,6 +4,8 @@ import fr.insarouen.iti.prog.aventure.Monde;
 
 import fr.insarouen.iti.prog.aventure.elements.Entite;
 
+import fr.insarouen.iti.prog.aventure.NomDEntiteDejaUtiliseDansLeMondeException;
+import fr.insarouen.iti.prog.aventure.EntiteDejaDansUnAutreMondeException;
 
 /**
  * La classe {@code Objet} représente un objet dans le monde du jeu. Elle hérite de la classe
@@ -23,7 +25,7 @@ public abstract class Objet extends Entite {
      * @param nom Le nom de l'objet.
      * @param monde Le monde auquel l'objet appartient.
      */
-    public Objet(String nom, Monde monde){
+    public Objet(String nom, Monde monde) throws NomDEntiteDejaUtiliseDansLeMondeException, EntiteDejaDansUnAutreMondeException{
 
         super(nom,monde);
     }

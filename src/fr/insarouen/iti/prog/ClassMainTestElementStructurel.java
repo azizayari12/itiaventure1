@@ -5,6 +5,8 @@ import fr.insarouen.iti.prog.aventure.elements.structure.ElementStructurel;
 import fr.insarouen.iti.prog.aventure.elements.Entite;
 
 import fr.insarouen.iti.prog.aventure.Monde;
+import fr.insarouen.iti.prog.aventure.NomDEntiteDejaUtiliseDansLeMondeException;
+import fr.insarouen.iti.prog.aventure.EntiteDejaDansUnAutreMondeException;
 
 /**
  * La classe {@code ClassMainTestElementStructurel} est une classe de test qui permet de vérifier
@@ -16,7 +18,7 @@ import fr.insarouen.iti.prog.aventure.Monde;
 public class ClassMainTestElementStructurel{
 
     public static void main(String[] args) {
-
+        try{
         // Création d'un monde
         Monde monde1= new Monde("monde1");
 
@@ -25,6 +27,13 @@ public class ClassMainTestElementStructurel{
 
         // Affichage de l'élément structurel
         System.out.println(eltstrct1);
+        }catch (NomDEntiteDejaUtiliseDansLeMondeException e){
+            e.printStackTrace();
+        }
+        catch (EntiteDejaDansUnAutreMondeException e){
+            e.printStackTrace();            
+        }
+
 
     }
 
