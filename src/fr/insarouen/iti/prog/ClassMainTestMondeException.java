@@ -21,28 +21,30 @@ public class ClassMainTestMondeException{
     public static void main(String[] args)throws NomDEntiteDejaUtiliseDansLeMondeException, EntiteDejaDansUnAutreMondeException{
         
         Monde monde1 = new Monde("Monde1");
-
         Entite entite1 = new Entite("entite1",monde1){};
         Monde monde2 = new Monde("Monde2");
         
         try{
 
-        Entite entite2 = new Entite("entite2",monde1){};
+        Entite entite2 = new Entite("entite1",monde1){};
+
         }catch (NomDEntiteDejaUtiliseDansLeMondeException e){
+
             e.printStackTrace();
+
         }
 
         try{
             
-
             monde2.ajouterEntite(entite1);
 
-
         }catch (EntiteDejaDansUnAutreMondeException e){
-            e.printStackTrace();            
+            
+            e.printStackTrace(); 
+
         }
  
+    }
 
-    }
-    }
+}
 

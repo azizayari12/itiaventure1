@@ -1,16 +1,10 @@
 package fr.insarouen.iti.prog.aventure.elements.structure;
 
 import fr.insarouen.iti.prog.aventure.Monde;
-
 import fr.insarouen.iti.prog.aventure.elements.objets.Objet;
-
-
 import fr.insarouen.iti.prog.aventure.elements.vivants.Vivant;
-
 import fr.insarouen.iti.prog.aventure.NomDEntiteDejaUtiliseDansLeMondeException;
 import fr.insarouen.iti.prog.aventure.EntiteDejaDansUnAutreMondeException;
-
-
 
 public class Piece extends ElementStructurel {
 
@@ -221,8 +215,10 @@ public class Piece extends ElementStructurel {
      * @param vivant Le vivant à ajouter.
      */
 
-    public void entrer(Vivant vivant) {
-
+    public void entrer(Vivant vivant) throws VivantAbsentDeLaPieceException{
+        if (vivant.getPiece() != null){
+            vivant = vivant.getPiece().sortir(vivant);
+        }
         int len = this.vivants.length;
         Vivant[] new_vivants = new Vivant[len+1];
         for (int i=0; i<len; i++){
@@ -230,6 +226,7 @@ public class Piece extends ElementStructurel {
         }
         new_vivants[len] = vivant;
         this.vivants = new_vivants;
+        vivant.setPiece(this);
 
     }
 
@@ -268,6 +265,7 @@ public class Piece extends ElementStructurel {
             }
         this.vivants = new_vivants;
         }
+        vivant.setPiece(null);
         return vivant_ret;  
 
     }
@@ -308,6 +306,7 @@ public class Piece extends ElementStructurel {
             }
         this.vivants = new_vivants;
         }
+        vivant_ret.setPiece(null);
         return vivant_ret;  
     }
 

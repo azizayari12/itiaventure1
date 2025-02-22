@@ -10,7 +10,7 @@ import fr.insarouen.iti.prog.aventure.EntiteDejaDansUnAutreMondeException;
 import fr.insarouen.iti.prog.aventure.elements.structure.ObjetAbsentDeLaPieceException;
 import fr.insarouen.iti.prog.aventure.elements.structure.VivantAbsentDeLaPieceException;
 import fr.insarouen.iti.prog.aventure.elements.vivants.ObjetNonPossedeParLeVivantException;
-
+import fr.insarouen.iti.prog.aventure.elements.objets.ObjetNonDeplacableException;
 
 
 public class ClassMainTestVivantEtPieceException{
@@ -34,16 +34,17 @@ public class ClassMainTestVivantEtPieceException{
         Piece piece1 = new Piece("piece1",monde1);
         Piece piece2 = new Piece("piece2",monde1);
 
-        Vivant vivant1 = new Vivant("vivant1", monde1, 0, 0, piece1,objet1);
+        Vivant vivant1 = new Vivant("vivant1", monde1, 0, 0, piece1);
         Vivant vivant2 = new Vivant("vivant2", monde1, 0, 0, piece1,objet1, objet2);
 
 
 
         Vivant v = piece1.sortir(vivant2);
         
+        vivant1.prendre("objet1");
         vivant1.deposer(objet1);
         vivant1.deposer(objet2);
-        vivant1.prendre(objet1);
+
         }catch (NomDEntiteDejaUtiliseDansLeMondeException e){
             e.printStackTrace();
         }
@@ -59,7 +60,9 @@ public class ClassMainTestVivantEtPieceException{
         catch (ObjetNonPossedeParLeVivantException e){
             e.printStackTrace();
         }
-        
+        catch (ObjetNonDeplacableException e){
+            e.printStackTrace();
+        }
 
 
 

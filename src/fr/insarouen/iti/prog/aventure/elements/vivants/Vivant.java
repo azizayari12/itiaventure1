@@ -8,6 +8,8 @@ import fr.insarouen.iti.prog.aventure.elements.objets.Objet;
 import fr.insarouen.iti.prog.aventure.NomDEntiteDejaUtiliseDansLeMondeException;
 import fr.insarouen.iti.prog.aventure.EntiteDejaDansUnAutreMondeException;
 import fr.insarouen.iti.prog.aventure.elements.structure.ObjetAbsentDeLaPieceException;
+import fr.insarouen.iti.prog.aventure.elements.objets.ObjetNonDeplacableException;
+import fr.insarouen.iti.prog.aventure.elements.structure.VivantAbsentDeLaPieceException;
 
 /**
  * La classe Vivant représente un être vivant dans le monde du jeu.
@@ -33,12 +35,12 @@ public class Vivant extends Entite{
      * @param objet     Les objets que le vivant possède.
      */
 
-    public Vivant (String nom, Monde monde, int pointVie, int pointForce, Piece piece, Objet... objet) throws NomDEntiteDejaUtiliseDansLeMondeException, EntiteDejaDansUnAutreMondeException{
+    public Vivant (String nom, Monde monde, int pointVie, int pointForce, Piece piece, Objet... objet) throws NomDEntiteDejaUtiliseDansLeMondeException, EntiteDejaDansUnAutreMondeException, VivantAbsentDeLaPieceException{
         super(nom,monde);
         this.pointVie = pointVie;
         this.pointForce = pointForce;
-        this.piece = piece;
-        this.piece.entrer(this);
+        this.piece = null;
+        piece.entrer(this);
         this.objet = objet;
     }
 
@@ -49,7 +51,11 @@ public class Vivant extends Entite{
      * @param objet L'objet à prendre.
      */
 
-    public void prendre(Objet objet) throws ObjetAbsentDeLaPieceException{
+    public void prendre(Objet objet) throws ObjetAbsentDeLaPieceException, ObjetNonDeplacableException{
+        if (!objet.estDeplacable()){
+            throw new ObjetNonDeplacableException(objet.getNom()+"ne peut pas etre déplacé.");
+        }
+
         int len = this.objet.length;
         Objet[] new_objet = new Objet[len+1];
         for (int i=0; i<len; i++){
@@ -66,7 +72,7 @@ public class Vivant extends Entite{
      * @param nom Le nom de l'objet à prendre.
      */
 
-    public void prendre(String nom) throws ObjetAbsentDeLaPieceException{
+    public void prendre(String nom) throws ObjetAbsentDeLaPieceException, ObjetNonDeplacableException{
         int len = this.objet.length;
         Objet[] new_objet = new Objet[len+1];
         for (int i=0; i<len; i++){
@@ -75,6 +81,10 @@ public class Vivant extends Entite{
         new_objet[len] = this.piece.retirer(nom);
         this.objet = new_objet;
         
+        Objet objet = this.getObjet(nom);
+        if (!objet.estDeplacable()){
+            throw new ObjetNonDeplacableException(objet.getNom()+"ne peut pas etre déplacé.");
+        }
     }
 
     /**

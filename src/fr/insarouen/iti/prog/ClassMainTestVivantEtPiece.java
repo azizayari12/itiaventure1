@@ -10,7 +10,7 @@ import fr.insarouen.iti.prog.aventure.EntiteDejaDansUnAutreMondeException;
 import fr.insarouen.iti.prog.aventure.elements.structure.ObjetAbsentDeLaPieceException;
 import fr.insarouen.iti.prog.aventure.elements.structure.VivantAbsentDeLaPieceException;
 import fr.insarouen.iti.prog.aventure.elements.vivants.ObjetNonPossedeParLeVivantException;
-
+import fr.insarouen.iti.prog.aventure.elements.objets.ObjetNonDeplacableException;
 
 
 public class ClassMainTestVivantEtPiece{
@@ -21,13 +21,13 @@ public class ClassMainTestVivantEtPiece{
 
         Objet objet1 = new Objet("objet1", monde1){
             public boolean estDeplacable(){
-            return false;
+            return true;
             }
         };
 
         Objet objet2 = new Objet("objet2", monde1){
             public boolean estDeplacable(){
-            return false;
+            return true;
             }
         };
 
@@ -141,6 +141,9 @@ public class ClassMainTestVivantEtPiece{
             e.printStackTrace();
         }
         catch (ObjetNonPossedeParLeVivantException e){
+            e.printStackTrace();
+        }
+        catch (ObjetNonDeplacableException e){
             e.printStackTrace();
         }
         
