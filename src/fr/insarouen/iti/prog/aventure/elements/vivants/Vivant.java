@@ -218,6 +218,18 @@ public class Vivant extends Entite{
     }
 
     public void setPiece(Piece piece){
+        if (piece != null){
+            piece.entrer(this);
+        } else{
+            Piece pieceCourante = this.piece;
+            if (pieceCourante != null && pieceCourante.contientVivant(this)){
+                try{
+                    piece.sortir(this);
+                } catch (VivantAbsentDeLaPieceException e){
+                    throw new Error("ne devrait pas arriver", e);
+                }
+            }
+        }
         this.piece = piece;
     } 
 

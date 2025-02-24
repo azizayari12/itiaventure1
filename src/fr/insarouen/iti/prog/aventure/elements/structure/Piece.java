@@ -215,18 +215,24 @@ public class Piece extends ElementStructurel {
      * @param vivant Le vivant à ajouter.
      */
 
-    public void entrer(Vivant vivant) throws VivantAbsentDeLaPieceException{
-        if (vivant.getPiece() != null){
-            vivant = vivant.getPiece().sortir(vivant);
+    public void entrer(Vivant vivant){
+        if (! this.contientVivant(vivant)){
+            if (vivant.getPiece() != null){
+                try{
+                    vivant.getPiece().sortir(vivant);
+                } catch (VivantAbsentDeLaPieceException e){
+                    throw new Error("Ne devrait pas arriver", e);
+                }
+            }
+            int len = this.vivants.length;
+            Vivant[] new_vivants = new Vivant[len+1];
+            for (int i=0; i<len; i++){
+                new_vivants[i] = this.vivants[i];
+            }
+            new_vivants[len] = vivant;
+            this.vivants = new_vivants;
+            vivant.setPiece(this);
         }
-        int len = this.vivants.length;
-        Vivant[] new_vivants = new Vivant[len+1];
-        for (int i=0; i<len; i++){
-            new_vivants[i] = this.vivants[i];
-        }
-        new_vivants[len] = vivant;
-        this.vivants = new_vivants;
-        vivant.setPiece(this);
 
     }
 
@@ -240,34 +246,7 @@ public class Piece extends ElementStructurel {
 
     public Vivant sortir(Vivant vivant) throws VivantAbsentDeLaPieceException{
 
-        Vivant vivant_ret = null;
-        if (!this.contientVivant(vivant)){
-            throw new VivantAbsentDeLaPieceException("le vivant n'est pas dans la pièce.");
-        }
-        if (this.vivants.length >0 && this.contientVivant(vivant)){
-            
-            boolean trouve = false;
-            Vivant[] new_vivants= new Vivant[this.vivants.length-1];
-
-            for (int i=0; i<this.vivants.length ;i++){
-
-                if (!this.vivants[i].equals(vivant)){
-                    if (!trouve){
-                        new_vivants[i]=this.vivants[i];
-                    }else{
-                        new_vivants[i-1] = this.vivants[i];
-                    }
-
-                }else{
-                    vivant_ret = this.vivants[i];
-                    trouve=true;
-                }
-            }
-        this.vivants = new_vivants;
-        }
-        vivant.setPiece(null);
-        return vivant_ret;  
-
+        return this.sortir(vivant.getNom());
     }
 
     /**
@@ -278,7 +257,6 @@ public class Piece extends ElementStructurel {
      */    
 
     public Vivant sortir(String nomVivant) throws VivantAbsentDeLaPieceException {
-
 
         Vivant vivant_ret = null;
         if (!this.contientVivant(nomVivant)){
@@ -309,6 +287,8 @@ public class Piece extends ElementStructurel {
         vivant_ret.setPiece(null);
         return vivant_ret;  
     }
+
+
 
     /**
      * Retourne tous les vivants présents dans la pièce.
