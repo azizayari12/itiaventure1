@@ -166,13 +166,12 @@ public class Vivant extends Entite{
      * @return L'objet correspondant ou null s'il n'est pas trouvé.
      */
 
-    public Objet getObjet( String nomObjet ){
+    public Objet getObjet( String nomObjet ) throws ObjetNonPossedeParLeVivantException{
         
         Objet obj=null;
         boolean res=false; 
         int i=0;
         while (i < this.objet.length && !res){
-
             if (this.objet[i].getNom().equals(nomObjet)){
                 
                 res=true;
@@ -182,7 +181,11 @@ public class Vivant extends Entite{
                 i++;
             }
         }
-        return obj;
+        if (obj != null){
+            return obj;
+        }else{
+            throw new ObjetNonPossedeParLeVivantException("le vivant n''a pas cet objet");
+        }
     }
 
     /**
