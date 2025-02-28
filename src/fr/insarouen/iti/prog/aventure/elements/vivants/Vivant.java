@@ -72,7 +72,7 @@ public class Vivant extends Entite{
      * @param nom Le nom de l'objet à prendre.
      */
 
-    public void prendre(String nom) throws ObjetAbsentDeLaPieceException, ObjetNonDeplacableException{
+    public void prendre(String nom) throws ObjetAbsentDeLaPieceException, ObjetNonDeplacableException, ObjetNonPossedeParLeVivantException{
         int len = this.objet.length;
         Objet[] new_objet = new Objet[len+1];
         for (int i=0; i<len; i++){
@@ -181,10 +181,10 @@ public class Vivant extends Entite{
                 i++;
             }
         }
-        if (obj != null){
-            return obj;
-        }else{
+        if (obj == null){
             throw new ObjetNonPossedeParLeVivantException("le vivant n''a pas cet objet");
+        }else{
+            return obj;
         }
     }
 

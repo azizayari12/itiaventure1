@@ -89,6 +89,7 @@ public class TestVivant{
     public void testGetObjet() throws ObjetNonPossedeParLeVivantException{
         assertThat(vivant1.getObjet("objet1"),equalTo(objet1));
         assertThat(vivant1.getObjet("objet1"),not(equalTo(objet3)));
+
     }
 
     //erreur non comprehensible  (demander au prof)
@@ -126,13 +127,13 @@ public class TestVivant{
     }
 
     @Test(expected = ObjetAbsentDeLaPieceException.class)
-    public void testPrendreObjetAbsentDeLaPieceExceptionNom() throws ObjetAbsentDeLaPieceException, ObjetNonDeplacableException{
+    public void testPrendreObjetAbsentDeLaPieceExceptionNom() throws ObjetAbsentDeLaPieceException, ObjetNonDeplacableException,ObjetNonPossedeParLeVivantException{
         piece2.deposer(objet3);
         vivant1.prendre("objet3");
     }
 
     @Test(expected = ObjetNonDeplacableException.class)
-    public void testPrendreObjetNonDeplacableExceptionNom() throws ObjetAbsentDeLaPieceException, ObjetNonDeplacableException{
+    public void testPrendreObjetNonDeplacableExceptionNom() throws ObjetAbsentDeLaPieceException, ObjetNonDeplacableException, ObjetNonPossedeParLeVivantException{
         piece1.deposer(objet4);
         vivant1.prendre("objet4");
     }
