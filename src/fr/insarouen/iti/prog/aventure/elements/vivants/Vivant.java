@@ -10,6 +10,14 @@ import fr.insarouen.iti.prog.aventure.EntiteDejaDansUnAutreMondeException;
 import fr.insarouen.iti.prog.aventure.elements.structure.ObjetAbsentDeLaPieceException;
 import fr.insarouen.iti.prog.aventure.elements.objets.ObjetNonDeplacableException;
 import fr.insarouen.iti.prog.aventure.elements.structure.VivantAbsentDeLaPieceException;
+import fr.insarouen.iti.prog.aventure.elements.Etat;
+import fr.insarouen.iti.prog.aventure.elements.structure.Porte;
+import fr.insarouen.iti.prog.aventure.elements.structure.PorteFermeException;
+import fr.insarouen.iti.prog.aventure.elements.structure.PorteInexistanteDansLaPieceException;
+
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Collection;
 
 /**
  * La classe Vivant représente un être vivant dans le monde du jeu.
@@ -21,7 +29,7 @@ public class Vivant extends Entite{
     private int pointVie;
     private int pointForce;
     private Piece piece;
-    private Objet[] objet;
+    private Map<String,Objet> objet;
 
     /**
      * Constructeur de la classe Vivant. 
@@ -41,7 +49,11 @@ public class Vivant extends Entite{
         this.pointForce = pointForce;
         this.piece = null;
         piece.entrer(this);
-        this.objet = objet;
+        this.objet = new HashMap<>();
+
+        for (Objet elt : objet){
+            this.objet.put(elt.getNom(),elt);
+        }
     }
 
     /**
@@ -55,14 +67,9 @@ public class Vivant extends Entite{
         if (!objet.estDeplacable()){
             throw new ObjetNonDeplacableException(objet.getNom()+"ne peut pas etre déplacé.");
         }
+        Objet new_objet = this.piece.retirer(objet);
+        this.objet.put(new_objet.getNom(),new_objet);
 
-        int len = this.objet.length;
-        Objet[] new_objet = new Objet[len+1];
-        for (int i=0; i<len; i++){
-            new_objet[i] = this.objet[i];
-        }
-        new_objet[len] = this.piece.retirer(objet);
-        this.objet = new_objet;
     }
 
     /**
@@ -73,17 +80,11 @@ public class Vivant extends Entite{
      */
 
     public void prendre(String nom) throws ObjetAbsentDeLaPieceException, ObjetNonDeplacableException, ObjetNonPossedeParLeVivantException{
-        int len = this.objet.length;
-        Objet[] new_objet = new Objet[len+1];
-        for (int i=0; i<len; i++){
-            new_objet[i] = this.objet[i];       
-        }
-        new_objet[len] = this.piece.retirer(nom);
-        this.objet = new_objet;
-        
-        Objet objet = this.getObjet(nom);
-        if (!objet.estDeplacable()){
-            throw new ObjetNonDeplacableException(objet.getNom()+"ne peut pas etre déplacé.");
+    
+        Objet new_objet = this.piece.retirer(nom);
+        this.objet.put(new_objet.getNom(),new_objet);
+        if (!new_objet.estDeplacable()){
+            throw new ObjetNonDeplacableException(new_objet.getNom()+"ne peut pas etre déplacé.");
         }
     }
 
@@ -99,30 +100,13 @@ public class Vivant extends Entite{
         if (!this.possede(objet)){
             throw new ObjetNonPossedeParLeVivantException("le vivant ne possede pas l'objet en question.");
         }
-
-        if (this.objet.length >0 && this.possede(objet)){
-            
-            boolean trouve = false;
-            Objet[] new_objets= new Objet[this.objet.length-1];
-
-            for (int i=0; i<this.objet.length ;i++){
-
-                if (!this.objet[i].equals(objet)){
-                    if (!trouve){
-                        new_objets[i]=this.objet[i];
-                    }else{
-                        new_objets[i-1] = this.objet[i];
-                    }
-
-                }else{
-                    this.piece.deposer(this.objet[i]);
-                    trouve=true;
-                }
-            }
-        this.objet = new_objets;
-        }
+        
+        this.piece.deposer(objet);
+        this.objet.remove(objet.getNom());
 
     }
+
+    
 
     /**
      * Permet au vivant de déposer un objet dans la pièce actuelle par son nom.
@@ -135,28 +119,9 @@ public class Vivant extends Entite{
         if (this.getObjet(nom)==null){
             throw new ObjetNonPossedeParLeVivantException("le vivant ne possede pas l'objet en question.");
         }
+        this.piece.deposer(this.objet.get(nom));        
+        this.objet.remove(nom);
 
-        if (this.objet.length >0 && this.getObjet(nom) != null){
-            
-            boolean trouve = false;
-            Objet[] new_objets= new Objet[this.objet.length-1];
-
-            for (int i=0; i<this.objet.length ;i++){
-
-                if (!this.objet[i].getNom().equals(nom)){
-                    if (!trouve){
-                        new_objets[i]=this.objet[i];
-                    }else{
-                        new_objets[i-1] = this.objet[i];
-                    }
-
-                }else{
-                    this.piece.deposer(this.objet[i]);
-                    trouve=true;
-                }
-            }
-        this.objet = new_objets;
-        } 
     }
 
     /**
@@ -168,36 +133,22 @@ public class Vivant extends Entite{
 
     public Objet getObjet( String nomObjet ) throws ObjetNonPossedeParLeVivantException{
         
-        Objet obj=null;
-        boolean res=false; 
-        int i=0;
-        while (i < this.objet.length && !res){
-            if (this.objet[i].getNom().equals(nomObjet)){
-                
-                res=true;
-                obj=this.objet[i];
-
-            }else {
-                i++;
-            }
-        }
-        if (obj == null){
+        if (!this.objet.containsKey(nomObjet)){
             throw new ObjetNonPossedeParLeVivantException("le vivant n''a pas cet objet");
         }else{
-            return obj;
+            return this.objet.get(nomObjet);
         }
     }
 
     /**
      * Retourne la liste des objets possédés par le vivant.
      *
-     * @return Un tableau des objets possédés.
-     */
+     * @return collection d'objets
+     **/
 
-    public Objet[] getObjets(){
+    public Collection<Objet> getObjets(){
         
-        Objet[] o = this.objet.clone();
-        return o;
+       return this.objet.values();
     }
 
     /**
@@ -208,16 +159,8 @@ public class Vivant extends Entite{
      */
 
     public boolean possede(Objet objet){
-        int i = 0;
-        boolean res = false;
-        while (i<this.objet.length && !(res)){
-            if (this.objet[i].equals(objet)){
-                res = true;
-            }else{
-                i++;
-            }
-        }
-        return res;
+        
+        return this.objet.containsValue(objet);
     }
 
     public void setPiece(Piece piece){
@@ -248,10 +191,33 @@ public class Vivant extends Entite{
    
     public String toString(){
         String ch1="";
-        for (int i=0 ; i<this.objet.length;i++){
-            ch1=ch1+" "+this.objet[i].toString();
+        for (String elt : this.objet.keySet()){
+            ch1=ch1+" "+ elt ;
         }
 
     return String.format("%s : point de vie : %d, point de force : %d, piece : %s, objets : %s", super.toString(), this.pointVie, this.pointForce, this.piece.getNom().toString(),ch1);
+    }
+
+
+    public void franchir(Porte porte)throws PorteInexistanteDansLaPieceException,PorteFermeException{
+        if (!this.piece.aLaPorte(porte)){
+            throw new PorteInexistanteDansLaPieceException("la porte n'existe pas dans la pièce");
+        }
+        if (porte.getEtat()==Etat.FERME) {
+            throw new PorteFermeException("la porte est fermée");
+        }
+        porte.getPieceAutreCote(this.piece).entrer(this);
+    }
+
+    public void franchir(String nomPorte)throws PorteInexistanteDansLaPieceException, PorteFermeException{
+
+        if (!this.piece.aLaPorte(nomPorte)){
+            throw new PorteInexistanteDansLaPieceException("la porte n'existe pas dans la pièce");
+        }
+        if (this.piece.getPorte(nomPorte).getEtat()==Etat.FERME) {
+            throw new PorteFermeException("la porte est fermée");
+        }
+        this.piece.getPorte(nomPorte).getPieceAutreCote(this.piece).entrer(this);
+        
     }
 }

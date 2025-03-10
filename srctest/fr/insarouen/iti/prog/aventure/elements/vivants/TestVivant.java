@@ -1,7 +1,9 @@
 package fr.insarouen.iti.prog.aventure.elements.vivants;
 
+import java.util.Collection;
 import fr.insarouen.iti.prog.aventure.Monde;
 import fr.insarouen.iti.prog.aventure.elements.structure.Piece;
+import fr.insarouen.iti.prog.aventure.elements.structure.Porte;
 import fr.insarouen.iti.prog.aventure.elements.objets.Objet;
 
 
@@ -10,6 +12,11 @@ import fr.insarouen.iti.prog.aventure.EntiteDejaDansUnAutreMondeException;
 import fr.insarouen.iti.prog.aventure.elements.structure.VivantAbsentDeLaPieceException;
 import fr.insarouen.iti.prog.aventure.elements.structure.ObjetAbsentDeLaPieceException;
 import fr.insarouen.iti.prog.aventure.elements.objets.ObjetNonDeplacableException;
+
+import fr.insarouen.iti.prog.aventure.elements.ActivationImpossibleException;
+
+import fr.insarouen.iti.prog.aventure.elements.structure.PorteFermeException;
+import fr.insarouen.iti.prog.aventure.elements.structure.PorteInexistanteDansLaPieceException;
 
 import org.junit.Test;
 import org.junit.Before;
@@ -31,7 +38,9 @@ public class TestVivant{
     private Monde monde1;
     private Piece piece1;
     private Piece piece2;
-
+    private Piece piece3;
+    private Porte porte12;
+    private Porte porte23;
     @Before
     public void avantTest(){
         try{
@@ -40,6 +49,7 @@ public class TestVivant{
 
             piece1 = new Piece("piece1", monde1);
             piece2 = new Piece("piece2", monde1);
+            piece3 = new Piece("piece3", monde1);
 
             objet1 = new Objet("objet1", monde1){
                 public boolean estDeplacable(){
@@ -71,6 +81,9 @@ public class TestVivant{
             vivant1 = new Vivant("vivant1",monde1,100,100,piece1,objet1);
             vivant2 = new Vivant("vivant2", monde1, 100, 100, piece1);
 
+            porte12 = new Porte("porte12", monde1, piece1, piece2);
+            porte23 = new Porte("porte23", monde1, piece2, piece3);
+
 
         }catch (NomDEntiteDejaUtiliseDansLeMondeException e) {
             e.printStackTrace();
@@ -100,7 +113,7 @@ public class TestVivant{
 
     @Test
     public void testGetObjets(){
-        assertThat(vivant1.getObjets(),arrayContainingInAnyOrder(objet1));
+        assertThat(vivant1.getObjets().toArray(),arrayContainingInAnyOrder(objet1));
     }
 
     @Test
@@ -180,6 +193,33 @@ public class TestVivant{
     public void testGetPiece(){
         assertThat(vivant1.getPiece(), equalTo(piece1));
         assertThat(vivant1.getPiece(), not(equalTo(piece2)));
+    }
+
+    @Test
+    public void testFranchir() throws PorteFermeException, PorteInexistanteDansLaPieceException ,ActivationImpossibleException{
+        assertThat(vivant1.getPiece(), equalTo(piece1));
+        assertThat(vivant1.getPiece(), not(equalTo(piece2)));
+        porte12.activer();
+        vivant1.franchir(porte12);
+        assertThat(vivant1.getPiece(), equalTo(piece2));
+        assertThat(vivant1.getPiece(), not(equalTo(piece1)));
+        vivant1.franchir("porte12");
+        assertThat(vivant1.getPiece(), equalTo(piece1));
+        assertThat(vivant1.getPiece(), not(equalTo(piece2)));
+    }
+
+    @Test(expected = PorteFermeException.class)
+    public void testFranchirPorteFermeException() throws PorteFermeException, PorteInexistanteDansLaPieceException{
+        assertThat(vivant1.getPiece(), equalTo(piece1));
+        assertThat(vivant1.getPiece(), not(equalTo(piece2)));
+        vivant1.franchir(porte12);
+    }
+
+    @Test(expected = PorteInexistanteDansLaPieceException.class)
+    public void testFranchirPorteInexistanteDansLaPieceException() throws PorteFermeException, PorteInexistanteDansLaPieceException{
+        assertThat(vivant1.getPiece(), equalTo(piece1));
+        assertThat(vivant1.getPiece(), not(equalTo(piece2)));
+        vivant1.franchir(porte23);
     }
 
 }

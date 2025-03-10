@@ -6,16 +6,21 @@ import fr.insarouen.iti.prog.aventure.elements.vivants.Vivant;
 import fr.insarouen.iti.prog.aventure.NomDEntiteDejaUtiliseDansLeMondeException;
 import fr.insarouen.iti.prog.aventure.EntiteDejaDansUnAutreMondeException;
 
+import java.util.Map;
+import java.util.HashMap;
+import java.util.Collection;
+
 public class Piece extends ElementStructurel {
 
-    private Objet[] objets;
-    private Vivant[] vivants;
+    private Map<String,Objet> objets;
+    private Map<String,Vivant> vivants;
+    private Map<String,Porte> portes;
 
     public Piece (String nom, Monde monde) throws NomDEntiteDejaUtiliseDansLeMondeException, EntiteDejaDansUnAutreMondeException{
-
         super(nom,monde);
-        this.objets=new Objet[0];
-        this.vivants=new Vivant[0];
+        this.objets = new HashMap<>();
+        this.vivants = new HashMap<>();
+        this.portes = new HashMap<>();
     }
 
     /**
@@ -26,17 +31,7 @@ public class Piece extends ElementStructurel {
      */
 
     public boolean contientObjet(Objet objet){
-
-        int i = 0;
-        boolean res = false;
-        while (i<this.objets.length && !(res)){
-            if (this.objets[i].equals(objet)){
-                res = true;
-            }else{
-                i++;
-            }
-        }
-        return res;
+        return this.objets.containsValue(objet);
     }
 
     /**
@@ -47,17 +42,7 @@ public class Piece extends ElementStructurel {
      */
 
     public boolean contientObjet(String nomObjet){
-
-        int i = 0;
-        boolean res = false;
-        while (i<this.objets.length && !(res)){
-            if (this.objets[i].getNom().equals(nomObjet)){
-                res = true;
-            }else{
-                i++;
-            }
-        }
-        return res;
+        return this.objets.containsKey(nomObjet);
     }
 
     /**
@@ -67,15 +52,7 @@ public class Piece extends ElementStructurel {
      */    
 
     public void deposer(Objet objet){
-
-        int len = this.objets.length;
-        Objet[] new_objets = new Objet[len+1];
-        for (int i=0; i<len; i++){
-            new_objets[i] = this.objets[i];
-        }
-        new_objets[len] = objet;
-        this.objets = new_objets;
-        
+        this.objets.put(objet.getNom(),objet);
     }
 
     /**
@@ -90,27 +67,9 @@ public class Piece extends ElementStructurel {
         Objet objet_ret = null;
         if (!this.contientObjet(objet)){
             throw new ObjetAbsentDeLaPieceException("L'objet n'est pas présent dans la pièce.");
-        }
-        if (this.objets.length >0 && this.contientObjet(objet)){
-            
-            boolean trouve = false;
-            Objet[] new_objets= new Objet[this.objets.length-1];
-
-            for (int i=0; i<this.objets.length ;i++){
-
-                if (!this.objets[i].equals(objet)){
-                    if (!trouve){
-                        new_objets[i]=this.objets[i];
-                    }else{
-                        new_objets[i-1] = this.objets[i];
-                    }
-
-                }else{
-                    objet_ret = this.objets[i];
-                    trouve=true;
-                }
-            }
-        this.objets = new_objets;
+        }else{
+            objet_ret = this.objets.get(objet.getNom());
+            this.objets.remove(objet.getNom());
         }
         return objet_ret;  
 
@@ -128,27 +87,9 @@ public class Piece extends ElementStructurel {
         Objet objet_ret = null;
         if (!this.contientObjet(nom)){
             throw new ObjetAbsentDeLaPieceException("L'objet n'est pas présent dans la pièce.");
-        }
-        if (this.objets.length >0 && this.contientObjet(nom)){
-            
-            boolean trouve = false;
-            Objet[] new_objets= new Objet[this.objets.length-1];
-
-            for (int i=0; i<this.objets.length ;i++){
-
-                if (!this.objets[i].getNom().equals(nom)){
-                    if (!trouve){
-                        new_objets[i]=this.objets[i];
-                    }else{
-                        new_objets[i-1] = this.objets[i];
-                    }
-
-                }else{
-                    objet_ret = this.objets[i];
-                    trouve=true;
-                }
-            }
-        this.objets = new_objets;
+        }else{
+            objet_ret = this.objets.get(nom);
+            this.objets.remove(nom);
         }
         return objet_ret;  
 
@@ -157,13 +98,16 @@ public class Piece extends ElementStructurel {
     /**
      * Retourne tous les objets présents dans la pièce.
      *
-     * @return Un tableau des objets de la pièce.
+     * @return une collection d'objets
      */
 
-    public Objet[] getObjets(){
-        Objet[] o = this.objets.clone();
-        return o;
+    public Collection<Objet> getObjets(){
+        
+       return this.objets.values();
     }
+    
+    
+    
 
     /**
      * Vérifie si un vivant est présent dans la pièce.
@@ -174,16 +118,7 @@ public class Piece extends ElementStructurel {
 
     public boolean contientVivant (Vivant vivant){
         
-        int i = 0;
-        boolean res = false;
-        while (i<this.vivants.length && !(res)){
-            if (this.vivants[i].equals(vivant)){
-                res = true;
-            }else{
-                i++;
-            }
-        }
-        return res;
+        return this.vivants.containsValue(vivant);
     
     }
 
@@ -196,16 +131,7 @@ public class Piece extends ElementStructurel {
 
     public boolean contientVivant (String nomVivant){
         
-        int i = 0;
-        boolean res = false;
-        while (i<this.vivants.length && !(res)){
-            if (this.vivants[i].getNom().equals(nomVivant)){
-                res = true;
-            }else{
-                i++;
-            }
-        }
-        return res;
+        return this.vivants.containsKey(nomVivant);
     
     }
 
@@ -224,13 +150,7 @@ public class Piece extends ElementStructurel {
                     throw new Error("Ne devrait pas arriver", e);
                 }
             }
-            int len = this.vivants.length;
-            Vivant[] new_vivants = new Vivant[len+1];
-            for (int i=0; i<len; i++){
-                new_vivants[i] = this.vivants[i];
-            }
-            new_vivants[len] = vivant;
-            this.vivants = new_vivants;
+            this.vivants.put(vivant.getNom(),vivant);
             vivant.setPiece(this);
         }
 
@@ -263,27 +183,10 @@ public class Piece extends ElementStructurel {
             throw new VivantAbsentDeLaPieceException("le vivant n'est pas dans la pièce.");
         }
 
-        if (this.vivants.length >0 && this.contientVivant(nomVivant)){
-            
-            boolean trouve = false;
-            Vivant[] new_vivants= new Vivant[this.vivants.length-1];
+        vivant_ret = this.vivants.get(nomVivant);
+        this.vivants.remove(nomVivant);
 
-            for (int i=0; i<this.vivants.length ;i++){
 
-                if (!this.vivants[i].getNom().equals(nomVivant)){
-                    if (!trouve){
-                        new_vivants[i]=this.vivants[i];
-                    }else{
-                        new_vivants[i-1] = this.vivants[i];
-                    }
-
-                }else{
-                    vivant_ret = this.vivants[i];
-                    trouve=true;
-                }
-            }
-        this.vivants = new_vivants;
-        }
         vivant_ret.setPiece(null);
         return vivant_ret;  
     }
@@ -293,12 +196,12 @@ public class Piece extends ElementStructurel {
     /**
      * Retourne tous les vivants présents dans la pièce.
      *
-     * @return Un tableau des vivants présents.
+     * @return une collection de vivants
      */
 
-    public Vivant[] getVivants(){
-        Vivant[] v = this.vivants.clone();
-        return v;
+    public Collection<Vivant> getVivants(){
+        
+       return this.vivants.values();
     }
 
 
@@ -311,18 +214,42 @@ public class Piece extends ElementStructurel {
     public String toString(){
 
         String ch1="";
-        for (int i=0 ; i<this.objets.length;i++){
-            ch1=ch1+" "+this.objets[i].toString();
+        for (String elt : this.objets.keySet()){
+            ch1=ch1+" "+elt;
         }
         String ch2="";
-        for (int i=0 ; i<this.vivants.length;i++){
-            ch2=ch2+" "+this.vivants[i].toString() ;
+        for (String elt : this.vivants.keySet()){
+            ch2=ch2+" "+elt ;
         }
 
-        return String.format("%s : %s | %s",super.toString(),ch1,ch2);
+        String ch3="";
+        for (String elt : this.portes.keySet()){
+            ch3=ch3+" "+elt ;
+        }
+
+        return String.format("%s : %s | %s | %s",super.toString(),ch1,ch2,ch3);
 
     }
 
+    protected void addPorte(Porte porte){
 
+        this.portes.put(porte.getNom(),porte);
 
+    }
+
+    public boolean aLaPorte(Porte porte){
+        return this.portes.containsValue(porte);
+    }
+
+    public boolean aLaPorte(String nomPorte){
+        return this.portes.containsKey(nomPorte);
+    }
+
+    public Porte getPorte(String nomPorte){
+        return this.portes.get(nomPorte);
+    }
+
+    public Collection<Porte> getPortes(){
+        return this.portes.values();
+    }
 }

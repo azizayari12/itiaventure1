@@ -14,7 +14,7 @@ package fr.insarouen.iti.prog.aventure.elements;
  *   <li>DEVEROUILLE : L'objet est déverrouillé.</li>
  * </ul>
  */
-enum Etat {
+public enum Etat {
     FERME, 
     OUVERT, 
     CASSE, 

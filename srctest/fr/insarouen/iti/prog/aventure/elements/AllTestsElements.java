@@ -6,13 +6,15 @@ import org.junit.runners.Suite.SuiteClasses;
 
 import fr.insarouen.iti.prog.aventure.elements.vivants.TestVivant;
 import fr.insarouen.iti.prog.aventure.elements.structure.TestPiece;
+import fr.insarouen.iti.prog.aventure.elements.structure.TestPorte;
 
 
 @RunWith(Suite.class)
 @SuiteClasses({
     TestEntite.class,
     TestVivant.class,
-    TestPiece.class
+    TestPiece.class,
+    TestPorte.class
 })
 
 public class AllTestsElements {}

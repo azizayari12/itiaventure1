@@ -1,6 +1,8 @@
 package fr.insarouen.iti.prog.aventure;
 
 import fr.insarouen.iti.prog.aventure.elements.Entite;
+import java.util.Map;
+import java.util.HashMap;
 
 /**
  * La classe {@code Monde} représente un monde dans lequel des entités peuvent exister.
@@ -18,7 +20,7 @@ public class Monde{
     /**
      * Le tableau d'entités présentes dans le monde.
      */   
-    private Entite[] entites;
+    private Map<String,Entite> entites;
 
     //constructeurs
     /**
@@ -28,7 +30,7 @@ public class Monde{
      */   
     public Monde(String nom){
         this.nom = nom;
-        this.entites = new Entite[0];
+        this.entites = new HashMap<>();
     }
 
     //méthodes
@@ -48,20 +50,8 @@ public class Monde{
      * @return L'entité correspondant au nom donné, ou {@code null} si elle n'existe pas.
      */
     public Entite getEntite(String nom){
-        int i = 0;
-        boolean res = false;
-        while (i<this.entites.length && !(res)){
-            if (this.entites[i].getNom() == nom){
-                res = true;
-            }else{
-                i++;
-            }
-        }
-        if (i <this.entites.length){
-            return this.entites[i];
-        }else{
-            return null;
-        }
+        
+        return this.entites.get(nom);
         
     }
 
@@ -70,20 +60,14 @@ public class Monde{
      * 
      * @param entite L'entité à ajouter au monde (on cosidère que l'utilisateur n'ajoute pas deux fois la même entité).
      */
-    public void ajouterEntite( Entite entite) throws NomDEntiteDejaUtiliseDansLeMondeException, EntiteDejaDansUnAutreMondeException{
+    public void ajouterEntite(Entite entite) throws NomDEntiteDejaUtiliseDansLeMondeException, EntiteDejaDansUnAutreMondeException{
         if (this.getEntite(entite.getNom()) != null){
             throw new NomDEntiteDejaUtiliseDansLeMondeException("L'entite existe deja dans le monde.");
         }
         if (entite.getMonde().getNom() != this.getNom()){
             throw new EntiteDejaDansUnAutreMondeException("L'entite existe deja dans un autre monde.");
         }
-        int len = this.entites.length;
-        Entite[] new_entites = new Entite[len+1];
-        for (int i=0; i<len; i++){
-            new_entites[i] = this.entites[i];
-        }
-        new_entites[len] = entite;
-        this.entites = new_entites;
+        this.entites.put(entite.getNom(),entite);
     }
 
     /**
@@ -94,8 +78,9 @@ public class Monde{
      */
     public String toString(){
         String ch = ""; 
-        for (int i=0; i<this.entites.length; i++){
-            ch = ch  + this.entites[i].toString() + " ";
+
+        for (String elt : this.entites.keySet()){
+            ch = ch + elt + " ";
         }
 
         return String.format("%s:%s",this.getNom(),ch);

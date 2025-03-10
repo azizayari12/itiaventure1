@@ -12,21 +12,10 @@ javac -classpath ./classes -sourcepath ./src -d ./classes ./src/fr/insarouen/iti
 
 javac -classpath ./classes -sourcepath ./src -d ./classes ./src/fr/insarouen/iti/prog/aventure/EtatDuJeu.java
 
-javac -classpath ./classes -sourcepath ./src -d ./classes ./src/fr/insarouen/iti/prog/ClassMainTestEntite.java
-
-javac -classpath ./classes -sourcepath ./src -d ./classes ./src/fr/insarouen/iti/prog/ClassMainTestObjet.java
-
-javac -classpath ./classes -sourcepath ./src -d ./classes ./src/fr/insarouen/iti/prog/ClassMainTestMonde.java
-
-javac -classpath ./classes -sourcepath ./src -d ./classes ./src/fr/insarouen/iti/prog/ClassMainTestElementStructurel.java
-
-javac -classpath ./classes -sourcepath ./src -d ./classes ./src/fr/insarouen/iti/prog/ClassMainTestPiedDeBiche.java
-
 javac -classpath ./classes -sourcepath ./src -d ./classes ./src/fr/insarouen/iti/prog/aventure/elements/structure/Piece.java
 
 javac -classpath ./classes -sourcepath ./src -d ./classes ./src/fr/insarouen/iti/prog/aventure/elements/vivants/Vivant.java
 
-javac -classpath ./classes -sourcepath ./src -d ./classes ./src/fr/insarouen/iti/prog/ClassMainTestVivantEtPiece.java
 
 javac -classpath ./classes -sourcepath ./src -d ./classes ./src/fr/insarouen/iti/prog/aventure/ITIAventureException.java
 
@@ -52,6 +41,21 @@ javac -classpath ./classes -sourcepath ./src -d ./classes ./src/fr/insarouen/iti
 
 javac -classpath ./classes -sourcepath ./src -d ./classes ./src/fr/insarouen/iti/prog/aventure/elements/objets/ObjetNonDeplacableException.java
 
-javac -classpath ./classes -sourcepath ./src -d ./classes ./src/fr/insarouen/iti/prog/ClassMainTestMondeException.java
 
-javac -classpath ./classes -sourcepath ./src -d ./classes ./src/fr/insarouen/iti/prog/ClassMainTestVivantEtPieceException.java
+javac -classpath ./classes -sourcepath ./src -d ./classes ./src/fr/insarouen/iti/prog/aventure/elements/structure/Porte.java
+
+javac -classpath ./classes -sourcepath ./src -d ./classes ./src/fr/insarouen/iti/prog/aventure/elements/Activable.java
+
+javac -classpath ./classes -sourcepath ./src -d ./classes ./src/fr/insarouen/iti/prog/aventure/elements/ActivationException.java
+
+javac -classpath ./classes -sourcepath ./src -d ./classes ./src/fr/insarouen/iti/prog/aventure/elements/ActivationImpossibleException.java
+
+javac -classpath ./classes -sourcepath ./src -d ./classes ./src/fr/insarouen/iti/prog/aventure/elements/ActivationImpossibleAvecObjetException.java
+
+
+javac -classpath ./classes -sourcepath ./src -d ./classes ./src/fr/insarouen/iti/prog/aventure/elements/structure/PorteFermeException.java
+
+javac -classpath ./classes -sourcepath ./src -d ./classes ./src/fr/insarouen/iti/prog/aventure/elements/structure/PorteInexistanteDansLaPieceException.java
+
+
+

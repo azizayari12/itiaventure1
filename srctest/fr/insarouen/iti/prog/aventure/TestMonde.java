@@ -16,6 +16,8 @@ import fr.insarouen.iti.prog.aventure.ITIAventureException;
 import fr.insarouen.iti.prog.aventure.elements.Entite;
 import fr.insarouen.iti.prog.aventure.MondeException;
 
+
+
 public class TestMonde{
     private Monde m1;
     private Monde m2;
