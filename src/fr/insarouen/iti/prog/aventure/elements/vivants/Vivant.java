@@ -18,6 +18,7 @@ import fr.insarouen.iti.prog.aventure.elements.structure.PorteInexistanteDansLaP
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Collection;
+import java.util.Collections;
 
 /**
  * La classe Vivant représente un être vivant dans le monde du jeu.
@@ -199,7 +200,7 @@ public class Vivant extends Entite{
             ch1=ch1+" "+ elt ;
         }
 
-    return String.format("%s : point de vie : %d, point de force : %d, piece : %s, objets : %s", super.toString(), this.pointVie, this.pointForce, this.piece.getNom().toString(),ch1);
+        return String.format("%s : point de vie : %d, point de force : %d, piece : %s, objets : %s", super.toString(), this.pointVie, this.pointForce, this.piece.getNom().toString(),ch1);
     }
 
 
@@ -229,7 +230,19 @@ public class Vivant extends Entite{
         return this.pointVie;
     }
 
+    public void setPointVie(int pv){
+        this.pointVie = pv;
+    }
+
     public int getPointForce(){
         return this.pointForce;
+    }
+
+    public void setPointForce(int pf){
+        this.pointForce = pf;
+    }
+
+    public boolean estMort(){
+        return (this.getPointVie() <= 0);
     }
 }

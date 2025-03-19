@@ -16,6 +16,7 @@ javac -classpath ./classes -sourcepath ./src -d ./classes ./src/fr/insarouen/iti
 
 javac -classpath ./classes -sourcepath ./src -d ./classes ./src/fr/insarouen/iti/prog/aventure/elements/vivants/Vivant.java
 
+javac -classpath ./classes -sourcepath ./src -d ./classes ./src/fr/insarouen/iti/prog/aventure/elements/vivants/Monstre.java
 
 javac -classpath ./classes -sourcepath ./src -d ./classes ./src/fr/insarouen/iti/prog/aventure/ITIAventureException.java
 
