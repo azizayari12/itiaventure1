@@ -86,4 +86,13 @@ public class Monde{
         return String.format("%s:%s",this.getNom(),ch);
     }
 
+    public String genererNom(String prefixe){
+        String nom = prefixe + (int)(100*Math.random());
+        while (this.entites.containsKey(nom)){
+            nom = prefixe + (int)(100*Math.random());
+        }
+        return nom;
+
+    }
+
 }

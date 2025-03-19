@@ -19,5 +19,5 @@ public enum Etat {
     OUVERT, 
     CASSE, 
     VERROUILLE, 
-    DEVEROUILLE };
+    DEVERROUILLE };
 

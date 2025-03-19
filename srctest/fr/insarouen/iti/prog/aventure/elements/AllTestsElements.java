@@ -7,6 +7,7 @@ import org.junit.runners.Suite.SuiteClasses;
 import fr.insarouen.iti.prog.aventure.elements.vivants.TestVivant;
 import fr.insarouen.iti.prog.aventure.elements.structure.TestPiece;
 import fr.insarouen.iti.prog.aventure.elements.structure.TestPorte;
+import fr.insarouen.iti.prog.aventure.elements.objets.serrurerie.TestSerrurerie;
 
 
 @RunWith(Suite.class)
@@ -14,7 +15,8 @@ import fr.insarouen.iti.prog.aventure.elements.structure.TestPorte;
     TestEntite.class,
     TestVivant.class,
     TestPiece.class,
-    TestPorte.class
+    TestPorte.class,
+    TestSerrurerie.class
 })
 
 public class AllTestsElements {}

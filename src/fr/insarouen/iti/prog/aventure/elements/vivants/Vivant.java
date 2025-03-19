@@ -163,6 +163,10 @@ public class Vivant extends Entite{
         return this.objet.containsValue(objet);
     }
 
+    public boolean possede(String nomObjet){
+        return this.objet.containsKey(nomObjet);
+    }
+
     public void setPiece(Piece piece){
         if (piece != null){
             piece.entrer(this);
@@ -219,5 +223,13 @@ public class Vivant extends Entite{
         }
         this.piece.getPorte(nomPorte).getPieceAutreCote(this.piece).entrer(this);
         
+    }
+
+    public int getPointVie(){
+        return this.pointVie;
+    }
+
+    public int getPointForce(){
+        return this.pointForce;
     }
 }
