@@ -148,8 +148,11 @@ public class Vivant extends Entite{
      **/
 
     public Collection<Objet> getObjets(){
-        
-       return this.objet.values();
+        Map<String,Objet> objetsTemp = new HashMap<>();
+        for (Objet o : this.objet.values()){
+            objetsTemp.put(o.getNom(),o);
+        }
+        return objetsTemp.values();
     }
 
     /**

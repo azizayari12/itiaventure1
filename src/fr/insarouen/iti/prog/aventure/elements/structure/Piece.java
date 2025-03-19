@@ -104,7 +104,11 @@ public class Piece extends ElementStructurel {
 
     public Collection<Objet> getObjets(){
         
-       return this.objets.values();
+        Map<String,Objet> objetsTemp = new HashMap<>();
+        for (Objet o : this.objets.values()){
+            objetsTemp.put(o.getNom(),o);
+        }
+        return objetsTemp.values();
     }
     
     
@@ -201,8 +205,11 @@ public class Piece extends ElementStructurel {
      */
 
     public Collection<Vivant> getVivants(){
-        
-       return this.vivants.values();
+        Map<String,Vivant> vivantsTemp = new HashMap<>();
+        for (Vivant v : this.vivants.values()){
+            vivantsTemp.put(v.getNom(),v);
+        }
+        return vivantsTemp.values();
     }
 
 
@@ -251,6 +258,10 @@ public class Piece extends ElementStructurel {
     }
 
     public Collection<Porte> getPortes(){
-        return this.portes.values();
+        Map<String,Porte> portesTemp = new HashMap<>();
+        for (Porte p : this.portes.values()){
+            portesTemp.put(p.getNom(),p);
+        }
+        return portesTemp.values();
     }
 }
