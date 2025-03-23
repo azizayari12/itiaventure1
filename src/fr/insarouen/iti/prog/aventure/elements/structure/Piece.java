@@ -11,6 +11,13 @@ import java.util.HashMap;
 import java.util.Collection;
 import java.util.Collections;
 
+
+
+/**
+ * La classe Piece représente une pièce qui peut contenir des objets , des vivants et qui peut avoir des portes pour passage d'une pièce à une autre.
+ * Une piece est un element structurel qui possède un nom et un monde.
+ */
+
 public class Piece extends ElementStructurel {
 
     private Map<String,Objet> objets;
@@ -239,23 +246,58 @@ public class Piece extends ElementStructurel {
 
     }
 
+    /**
+     * ajoute une porte à la pièce
+     *
+     * @param porte la porte à ajouter.
+     * 
+     */
+
     protected void addPorte(Porte porte){
 
         this.portes.put(porte.getNom(),porte);
 
     }
+    
+    /**
+     * vérifie si la porte est existante parmi les portes de la pièce
+     *
+     * @param porte la porte en question.
+     * @return true si la porte existe , false sinon
+     */
 
     public boolean aLaPorte(Porte porte){
         return this.portes.containsValue(porte);
     }
 
+    /**
+     * vérifie si la porte est existante parmi les portes de la pièce
+     *
+     * @param nomPorte le nom de la porte en question.
+     * @return true si la porte existe , false sinon
+     */
+
     public boolean aLaPorte(String nomPorte){
         return this.portes.containsKey(nomPorte);
     }
 
+    /**
+     * permet d'obtenir la porte de la pièce 
+     *
+     * @param nomPorte le nom de la porte à obtenir.
+     * @return retourne la porte 
+     */
+
     public Porte getPorte(String nomPorte){
         return this.portes.get(nomPorte);
     }
+
+    /**
+     * permet d'obtenir toutes les portes de la pièce 
+     *
+     *
+     * @return retourne une collection de portes
+     */
 
     public Collection<Porte> getPortes(){
         Map<String,Porte> portesTemp = new HashMap<>();

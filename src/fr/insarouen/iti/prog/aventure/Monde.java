@@ -86,6 +86,13 @@ public class Monde{
         return String.format("%s:%s",this.getNom(),ch);
     }
 
+    /**
+     * génère aléatoirement un nom préfixé qui n’existe pas dans le monde.
+     * 
+     * @param prefixe le prefixe du nom généré
+     * @return retourne le nom après la vérification de son existence dans le monde.
+     */
+
     public String genererNom(String prefixe){
         String nom = prefixe + (int)(100*Math.random());
         while (this.entites.containsKey(nom)){

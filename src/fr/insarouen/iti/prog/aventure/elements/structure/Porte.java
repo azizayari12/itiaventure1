@@ -21,6 +21,10 @@ import fr.insarouen.iti.prog.aventure.elements.ActivationImpossibleException;
 
 
 
+/**
+ * La classe Porte représente une porte qui sépare de pièces v
+ * Une porte  possède un nom, un monde, sépare deux pièces et peut possèder une serrure si elle est verouillée.
+ */
 
 public class Porte extends ElementStructurel implements Activable{
 
@@ -45,6 +49,13 @@ public class Porte extends ElementStructurel implements Activable{
         }
     }
 
+    /**
+     * permet d'obtenir la pièce de l'autre coté de la porte 
+     *
+     * @param piece la piece du premier coté de la porte
+     * @return retourne la pièce de l'autre coté de la porte
+     */
+
     public Piece getPieceAutreCote(Piece piece){
         if (piece.getNom().equals(this.pieceA.getNom())){
             return this.pieceB;
@@ -53,6 +64,12 @@ public class Porte extends ElementStructurel implements Activable{
         }
     }
 
+    /**
+     * Vérifie si la porte est activable avec un objet .
+     *
+     * @param objet L'objet en question.
+     * @return true si l'objet peut activer la porte, sinon false.
+     */
 
     @Override 
     public boolean activableAvec(Objet objet){
@@ -69,6 +86,12 @@ public class Porte extends ElementStructurel implements Activable{
         return false;
     }
 
+    /**
+     * permet de changer l'état de la porte.
+     * 
+     * 
+     */
+
     public void activer() throws ActivationImpossibleException{ 
        if (this.getEtat() == Etat.FERME){
             this.etat = Etat.OUVERT;
@@ -80,6 +103,13 @@ public class Porte extends ElementStructurel implements Activable{
             }
        }
     }
+
+    /**
+     * permet d'activer la porte avec un objet spécifique.
+     * 
+     *@param l'objet qu'on active la porte avec.
+     * 
+     */
 
     public void activerAvec(Objet objet) throws ActivationImpossibleAvecObjetException,ActivationImpossibleException{
         if (!(this.activableAvec(objet))){
@@ -104,11 +134,25 @@ public class Porte extends ElementStructurel implements Activable{
             
     }
 
+    /**
+     * permet d'obtenir l'état de la porte
+     * 
+     * 
+     *@return retourne l'état de la porte.
+     */
 
     public Etat getEtat(){
         return this.etat;
     }
- 
+
+    /**
+     * permet d'obtenir la serrure.
+     * 
+     * 
+     *@return retourne la serrure.
+     */
+    
+
     public Serrure getSerrure(){
         return this.serrure;
     }
