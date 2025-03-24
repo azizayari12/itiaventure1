@@ -22,7 +22,7 @@ public class PiedDeBiche extends Objet{
      * @param nom Le nom du pied-de-biche.
      * @param monde Le monde auquel le pied-de-biche appartient.
      */
-    public PiedDeBiche(String nom, Monde monde) throws NomDEntiteDejaUtiliseDansLeMondeException, EntiteDejaDansUnAutreMondeException{
+    public PiedDeBiche(String nom, Monde monde) throws NomDEntiteDejaUtiliseDansLeMondeException{
         super(nom,monde);
         
     }

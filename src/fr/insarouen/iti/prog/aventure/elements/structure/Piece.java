@@ -24,7 +24,7 @@ public class Piece extends ElementStructurel {
     private Map<String,Vivant> vivants;
     private Map<String,Porte> portes;
 
-    public Piece (String nom, Monde monde) throws NomDEntiteDejaUtiliseDansLeMondeException, EntiteDejaDansUnAutreMondeException{
+    public Piece (String nom, Monde monde) throws NomDEntiteDejaUtiliseDansLeMondeException{
         super(nom,monde);
         this.objets = new HashMap<>();
         this.vivants = new HashMap<>();

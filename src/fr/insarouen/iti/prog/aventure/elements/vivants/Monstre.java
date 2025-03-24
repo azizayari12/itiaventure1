@@ -29,7 +29,7 @@ import java.util.Collection;
 
 public class Monstre extends Vivant implements Executable{
 
-    public Monstre(String nom, Monde monde, int pointVie, int pointForce, Piece piece) throws VivantAbsentDeLaPieceException, EntiteDejaDansUnAutreMondeException,NomDEntiteDejaUtiliseDansLeMondeException{
+    public Monstre(String nom, Monde monde, int pointVie, int pointForce, Piece piece) throws VivantAbsentDeLaPieceException,NomDEntiteDejaUtiliseDansLeMondeException{
         super(nom,monde,pointVie,pointForce,piece);
     }
 

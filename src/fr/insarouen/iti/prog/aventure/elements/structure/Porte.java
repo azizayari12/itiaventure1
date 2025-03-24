@@ -33,7 +33,7 @@ public class Porte extends ElementStructurel implements Activable{
     private Etat etat = Etat.FERME;
     private Serrure serrure = null;
 
-    public Porte(String nom, Monde m, Piece pieceA, Piece pieceB) throws NomDEntiteDejaUtiliseDansLeMondeException,EntiteDejaDansUnAutreMondeException{
+    public Porte(String nom, Monde m, Piece pieceA, Piece pieceB) throws NomDEntiteDejaUtiliseDansLeMondeException{
         super(nom,m);
         this.pieceA=pieceA;
         this.pieceB=pieceB;
@@ -41,7 +41,7 @@ public class Porte extends ElementStructurel implements Activable{
         this.pieceB.addPorte(this);
     }
 
-    public Porte(String nom,Monde m,Serrure serrure,Piece pieceA,Piece pieceB) throws NomDEntiteDejaUtiliseDansLeMondeException, EntiteDejaDansUnAutreMondeException{
+    public Porte(String nom,Monde m,Serrure serrure,Piece pieceA,Piece pieceB) throws NomDEntiteDejaUtiliseDansLeMondeException{
         this(nom,m,pieceA,pieceB);
         this.serrure = serrure;
         if (this.serrure.getEtat() == Etat.VERROUILLE){

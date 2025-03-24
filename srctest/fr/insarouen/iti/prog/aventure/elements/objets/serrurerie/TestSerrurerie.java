@@ -40,9 +40,6 @@ public class TestSerrurerie{
             serrure1 = new Serrure(monde1);
 
 
-        }catch (EntiteDejaDansUnAutreMondeException e) {
-            e.printStackTrace();
-
         }catch (NomDEntiteDejaUtiliseDansLeMondeException e) {
             e.printStackTrace();
 

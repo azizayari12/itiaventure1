@@ -33,9 +33,9 @@ public class TestPiece{
     private PiedDeBiche objet1;
     private PiedDeBiche objet2;
     private PiedDeBiche objet3;
-    private Vivant vivant1;
-    private Vivant vivant2;
-    private Vivant vivant3;
+    private VivantConcret vivant1;
+    private VivantConcret vivant2;
+    private VivantConcret vivant3;
     private Porte porte12;
     private Porte porte23;
 
@@ -55,9 +55,9 @@ public class TestPiece{
             piece1.deposer(objet1);
             piece2.deposer(objet2);
 
-            vivant1 = new Vivant("vivant1", monde, 150, 100, piece1, objet1, objet3);
-            vivant2 = new Vivant("vivant2", monde, 150, 100, piece2);
-            vivant3 = new Vivant("vivant3", monde, 150, 100, piece2);
+            vivant1 = new VivantConcret("vivant1", monde, 150, 100, piece1, objet1, objet3);
+            vivant2 = new VivantConcret("vivant2", monde, 150, 100, piece2);
+            vivant3 = new VivantConcret("vivant3", monde, 150, 100, piece2);
 
             porte12 = new Porte("porte12", monde,piece1,piece2);
             porte23 = new Porte("porte23", monde,piece2,piece3);
@@ -185,4 +185,16 @@ public class TestPiece{
         assertThat(piece2.getPortes().toArray(), arrayContainingInAnyOrder(porte12,porte23));
     }
 
+}
+
+
+class VivantConcret extends Vivant{
+
+    public VivantConcret(String nom, Monde monde, int pointVie, int pointForce, Piece piece, Objet... objet) throws NomDEntiteDejaUtiliseDansLeMondeException, EntiteDejaDansUnAutreMondeException, VivantAbsentDeLaPieceException{
+        super(nom,monde,pointVie, pointForce, piece,objet);
+    }
+
+    public void executer() throws ITIAventureException{
+
+    }
 }

@@ -13,11 +13,11 @@ public class Serrure extends Objet implements Activable{
     private Etat etat=Etat.VERROUILLE;
     private Cle cle = null;
 
-    public Serrure(String nom,Monde monde) throws NomDEntiteDejaUtiliseDansLeMondeException, EntiteDejaDansUnAutreMondeException{
+    public Serrure(String nom,Monde monde) throws NomDEntiteDejaUtiliseDansLeMondeException{
         super(nom,monde);
     }
 
-    public Serrure(Monde monde) throws NomDEntiteDejaUtiliseDansLeMondeException, EntiteDejaDansUnAutreMondeException{
+    public Serrure(Monde monde) throws NomDEntiteDejaUtiliseDansLeMondeException{
         super(monde.genererNom("serrure"),monde);
     }
 
@@ -30,7 +30,7 @@ public class Serrure extends Objet implements Activable{
         return false;
     }
 
-    public Cle creerCle() throws NomDEntiteDejaUtiliseDansLeMondeException, EntiteDejaDansUnAutreMondeException{
+    public Cle creerCle() throws NomDEntiteDejaUtiliseDansLeMondeException{
         if (this.cle == null){
             Cle uneCle = new Cle(this.getMonde().genererNom("cle"), this.getMonde());
             this.cle = uneCle;

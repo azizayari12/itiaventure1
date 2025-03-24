@@ -61,3 +61,11 @@ javac -classpath ./classes -sourcepath ./src -d ./classes ./src/fr/insarouen/iti
 javac -classpath ./classes -sourcepath ./src -d ./classes ./src/fr/insarouen/iti/prog/aventure/elements/objets/serrurerie/Cle.java
 
 javac -classpath ./classes -sourcepath ./src -d ./classes ./src/fr/insarouen/iti/prog/aventure/elements/objets/serrurerie/Serrure.java
+
+javac -classpath ./classes -sourcepath ./src -d ./classes ./src/fr/insarouen/iti/prog/aventure/data/Lecteur.java
+
+javac -classpath ./classes -sourcepath ./src -d ./classes ./src/fr/insarouen/iti/prog/aventure/data/Enregistreur.java
+
+javac -classpath ./classes -sourcepath ./src -d ./classes ./src/fr/insarouen/iti/prog/aventure/data/LecteurDescription.java
+
+javac -classpath ./classes -sourcepath ./src -d ./classes ./src/fr/insarouen/iti/prog/aventure/data/EnregistreurSerialisation.java

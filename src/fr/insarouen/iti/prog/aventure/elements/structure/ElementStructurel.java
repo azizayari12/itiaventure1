@@ -27,7 +27,7 @@ public abstract class ElementStructurel extends Entite{
      * @param nom Le nom de l'élément structurel.
      * @param monde Le monde auquel l'élément structurel appartient.
      */
-    public ElementStructurel(String nom, Monde monde) throws NomDEntiteDejaUtiliseDansLeMondeException, EntiteDejaDansUnAutreMondeException{
+    public ElementStructurel(String nom, Monde monde) throws NomDEntiteDejaUtiliseDansLeMondeException{
 
         super(nom,monde);
     }

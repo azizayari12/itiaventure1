@@ -8,7 +8,7 @@ import fr.insarouen.iti.prog.aventure.EntiteDejaDansUnAutreMondeException;
 
 public class Cle extends Objet{
     
-    protected Cle(String nom, Monde monde) throws NomDEntiteDejaUtiliseDansLeMondeException, EntiteDejaDansUnAutreMondeException{
+    protected Cle(String nom, Monde monde) throws NomDEntiteDejaUtiliseDansLeMondeException{
         super(nom,monde);
     }
 

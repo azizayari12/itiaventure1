@@ -59,9 +59,6 @@ public class TestPorte{
         }catch (NomDEntiteDejaUtiliseDansLeMondeException e) {
             e.printStackTrace();
 
-        }catch (EntiteDejaDansUnAutreMondeException e) {
-            e.printStackTrace();
-
         }
     }
 

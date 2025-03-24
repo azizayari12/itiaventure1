@@ -12,6 +12,7 @@ import fr.insarouen.iti.prog.aventure.EntiteDejaDansUnAutreMondeException;
 import fr.insarouen.iti.prog.aventure.elements.structure.VivantAbsentDeLaPieceException;
 import fr.insarouen.iti.prog.aventure.elements.structure.ObjetAbsentDeLaPieceException;
 import fr.insarouen.iti.prog.aventure.elements.objets.ObjetNonDeplacableException;
+import fr.insarouen.iti.prog.aventure.ITIAventureException;
 
 import fr.insarouen.iti.prog.aventure.elements.ActivationImpossibleException;
 
@@ -29,8 +30,8 @@ import static org.hamcrest.Matchers.arrayContainingInAnyOrder;
 
 public class TestVivant{
 
-    private Vivant vivant1;
-    private Vivant vivant2;
+    private VivantConcret vivant1;
+    private VivantConcret vivant2;
     private Objet objet1;
     private Objet objet2;
     private Objet objet3;
@@ -78,8 +79,8 @@ public class TestVivant{
             piece1.deposer(objet1);
             piece1.deposer(objet2);
 
-            vivant1 = new Vivant("vivant1",monde1,100,100,piece1,objet1);
-            vivant2 = new Vivant("vivant2", monde1, 100, 100, piece1);
+            vivant1 = new VivantConcret("vivant1",monde1,100,100,piece1,objet1);
+            vivant2 = new VivantConcret("vivant2", monde1, 100, 100, piece1);
 
             porte12 = new Porte("porte12", monde1, piece1, piece2);
             porte23 = new Porte("porte23", monde1, piece2, piece3);
@@ -222,4 +223,15 @@ public class TestVivant{
         vivant1.franchir(porte23);
     }
 
+}
+
+class VivantConcret extends Vivant{
+
+    public VivantConcret(String nom, Monde monde, int pointVie, int pointForce, Piece piece, Objet... objet) throws NomDEntiteDejaUtiliseDansLeMondeException, EntiteDejaDansUnAutreMondeException, VivantAbsentDeLaPieceException{
+        super(nom,monde,pointVie, pointForce, piece,objet);
+    }
+
+    public void executer() throws ITIAventureException{
+
+    }
 }

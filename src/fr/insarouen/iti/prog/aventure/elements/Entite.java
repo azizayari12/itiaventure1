@@ -30,7 +30,7 @@ public abstract class Entite{
      * @param nom Le nom de l'entité
      * @param monde Le monde auquel appartient l'entite
      */
-    public Entite( String nom, Monde monde) throws NomDEntiteDejaUtiliseDansLeMondeException, EntiteDejaDansUnAutreMondeException{
+    public Entite( String nom, Monde monde) throws NomDEntiteDejaUtiliseDansLeMondeException{
         this.monde = monde;
         this.nom = nom;
         try{

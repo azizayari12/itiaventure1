@@ -14,6 +14,7 @@ import fr.insarouen.iti.prog.aventure.elements.Etat;
 import fr.insarouen.iti.prog.aventure.elements.structure.Porte;
 import fr.insarouen.iti.prog.aventure.elements.structure.PorteFermeException;
 import fr.insarouen.iti.prog.aventure.elements.structure.PorteInexistanteDansLaPieceException;
+import fr.insarouen.iti.prog.aventure.elements.Executable;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -25,7 +26,7 @@ import java.util.Collections;
  * Un vivant possède des points de vie, des points de force, une position dans une pièce et peut porter des objets.
  */
 
-public class Vivant extends Entite{
+public abstract class Vivant extends Entite implements Executable{
 
     private int pointVie;
     private int pointForce;
@@ -44,7 +45,7 @@ public class Vivant extends Entite{
      * @param objet     Les objets que le vivant possède.
      */
 
-    public Vivant (String nom, Monde monde, int pointVie, int pointForce, Piece piece, Objet... objet) throws NomDEntiteDejaUtiliseDansLeMondeException, EntiteDejaDansUnAutreMondeException, VivantAbsentDeLaPieceException{
+    public Vivant (String nom, Monde monde, int pointVie, int pointForce, Piece piece, Objet... objet) throws NomDEntiteDejaUtiliseDansLeMondeException{
         super(nom,monde);
         this.pointVie = pointVie;
         this.pointForce = pointForce;
@@ -80,7 +81,7 @@ public class Vivant extends Entite{
      * @param nom Le nom de l'objet à prendre.
      */
 
-    public void prendre(String nom) throws ObjetAbsentDeLaPieceException, ObjetNonDeplacableException, ObjetNonPossedeParLeVivantException{
+    public void prendre(String nom) throws ObjetAbsentDeLaPieceException, ObjetNonDeplacableException{
     
         Objet new_objet = this.piece.retirer(nom);
         this.objet.put(new_objet.getNom(),new_objet);
@@ -248,4 +249,7 @@ public class Vivant extends Entite{
     public boolean estMort(){
         return (this.getPointVie() <= 0);
     }
+
+
+
 }

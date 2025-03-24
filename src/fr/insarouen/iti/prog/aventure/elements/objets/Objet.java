@@ -25,7 +25,7 @@ public abstract class Objet extends Entite {
      * @param nom Le nom de l'objet.
      * @param monde Le monde auquel l'objet appartient.
      */
-    public Objet(String nom, Monde monde) throws NomDEntiteDejaUtiliseDansLeMondeException, EntiteDejaDansUnAutreMondeException{
+    public Objet(String nom, Monde monde) throws NomDEntiteDejaUtiliseDansLeMondeException{
 
         super(nom,monde);
     }
