@@ -22,16 +22,24 @@ public class ClassMain {
         Scanner scannerFicPath = null;
         Scanner scannerChargementPath = null;
         Monde monde = null;
-
+        
         while (selection != 5){
             selection = 0;
             while ((selection < 1) || (selection > 5)){
-                System.out.println("--- Menu ---");
-                System.out.println("1/ jouer");
-                System.out.println("2/ charger un fichier de description");
-                System.out.println("3/ sauver la partie actuelle");
-                System.out.println("4/ charger une partie");
-                System.out.println("5/ quitter");
+                
+
+                System.out.println("                              * * * MENU PRICIPAL * * *                           ");
+                System.out.println("╔════════════════════════════════════════════════════════════════════════════════╗");
+                System.out.println("║                                                                                ║");
+                System.out.println("║          (1)                        Jouer                                      ║");
+                System.out.println("║          (2)         Charger un fichier de description                         ║");
+                System.out.println("║          (3)             Sauver la partie actuelle                             ║");
+                System.out.println("║          (4)                   Charger une partie                              ║");
+                System.out.println("║          (5)                       Quitter                                     ║");
+                System.out.println("║                                                                                ║");
+                System.out.println("╚════════════════════════════════════════════════════════════════════════════════╝");
+
+                System.out.printf("                            Veuillez entrer votre choix : ");
 
                 scannerChoixMenu = new Scanner(System.in);
                 selection = scannerChoixMenu.nextInt();
@@ -45,13 +53,15 @@ public class ClassMain {
                     break;
 
                 case 2:
-                    System.out.println("Indiquez le fichier de description à charger :");
+                    System.out.printf("Indiquez le fichier de description à charger : ");
                     scannerFicPath = new Scanner(System.in);
                     String path = scannerFicPath.nextLine();
                     try (FileReader reader = new FileReader(path)) {
                         LecteurDescription lecteur = new LecteurDescription(reader);
                         monde = lecteur.getMonde();
-                        System.out.println("Monde chargé avec succès : " + monde.getNom());
+                        System.out.println("╔════════════════════════════════════════════════════════════════════════════════╗");
+                        System.out.println("║                         Monde chargé avec succès                               ║");     
+                        System.out.println("╚════════════════════════════════════════════════════════════════════════════════╝");
                         System.out.println(monde);
                     } catch (IOException | NomDEntiteDejaUtiliseDansLeMondeException e) {
                         e.printStackTrace();
@@ -60,7 +70,7 @@ public class ClassMain {
 
                 case 3:
                     if (monde != null) {
-                        System.out.println("Indiquez le fichier où sauvegarder la partie :");
+                        System.out.printf("Indiquez le fichier où sauvegarder la partie : ");
                         scannerSauvegardePath = new Scanner(System.in);
                         String sauvegardePath = scannerSauvegardePath.nextLine();
                         try {
@@ -68,17 +78,21 @@ public class ClassMain {
                             ObjectOutputStream oos = new ObjectOutputStream(fos);
                             EnregistreurSerialisation enregistreur = new EnregistreurSerialisation(oos);
                             enregistreur.enregistrer(monde);
-                            System.out.println("Partie sauvegardée avec succès.");
+                            System.out.println("╔════════════════════════════════════════════════════════════════════════════════╗");
+                            System.out.println("║                         Monde sauvegardé avec succès                           ║");     
+                            System.out.println("╚════════════════════════════════════════════════════════════════════════════════╝");
                         } catch (IOException e) {
                             e.printStackTrace();
                         }
                     } else {
-                        System.out.println("Aucun monde chargé à sauvegarder.");
+                        System.out.println("╔════════════════════════════════════════════════════════════════════════════════╗");
+                        System.out.println("║                       !!!!Aucun monde a sauvegarder!!!!                        ║");     
+                        System.out.println("╚════════════════════════════════════════════════════════════════════════════════╝");
                     }
                     break;
 
                 case 4:
-                    System.out.println("Indiquez le fichier de la partie à charger :");
+                    System.out.printf("Indiquez le fichier de la partie à charger : ");
                     scannerChargementPath = new Scanner(System.in);
                     String chargementPath = scannerChargementPath.nextLine();
                     try {
@@ -87,7 +101,9 @@ public class ClassMain {
                         LecteurSerialisation lecteur = new LecteurSerialisation(ois);
                         monde = lecteur.getMonde();
                         if (monde != null) {
-                            System.out.println("Partie chargée avec succès : " + monde.getNom());
+                            System.out.println("╔════════════════════════════════════════════════════════════════════════════════╗");
+                            System.out.println("║                         Monde chargé avec succès                               ║");     
+                            System.out.println("╚════════════════════════════════════════════════════════════════════════════════╝");
                             System.out.println(monde);
                         } else {
                             System.out.println("Échec du chargement de la partie.");
