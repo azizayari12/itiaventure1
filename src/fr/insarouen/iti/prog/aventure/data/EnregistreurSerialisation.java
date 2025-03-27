@@ -21,7 +21,6 @@ public class EnregistreurSerialisation implements Enregistreur{
     public void enregistrer(Monde monde) throws IOException{
 
         this.oos.writeObject(monde);
-
     }
 
 }

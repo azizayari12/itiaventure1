@@ -3,13 +3,14 @@ package fr.insarouen.iti.prog.aventure;
 import fr.insarouen.iti.prog.aventure.elements.Entite;
 import java.util.Map;
 import java.util.HashMap;
+import java.io.Serializable;
 
 /**
  * La classe {@code Monde} représente un monde dans lequel des entités peuvent exister.
  * Elle permet de gérer une collection d'entités et d'effectuer des opérations comme
  * ajouter une entité ou récupérer une entité par son nom.
  */
-public class Monde{
+public class Monde implements Serializable{
     
     //attributs
     /**

@@ -9,6 +9,8 @@ import fr.insarouen.iti.prog.aventure.elements.ActivationImpossibleException;
 import fr.insarouen.iti.prog.aventure.NomDEntiteDejaUtiliseDansLeMondeException;
 import fr.insarouen.iti.prog.aventure.EntiteDejaDansUnAutreMondeException;
 
+import java.io.Serializable;
+
 public class Serrure extends Objet implements Activable{
     private Etat etat=Etat.VERROUILLE;
     private Cle cle = null;

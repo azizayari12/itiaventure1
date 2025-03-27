@@ -2,24 +2,17 @@ package fr.insarouen.iti.prog.aventure.elements.structure;
 
 import fr.insarouen.iti.prog.aventure.NomDEntiteDejaUtiliseDansLeMondeException;
 import fr.insarouen.iti.prog.aventure.EntiteDejaDansUnAutreMondeException;
-
 import fr.insarouen.iti.prog.aventure.Monde;
 import fr.insarouen.iti.prog.aventure.elements.Etat;
-
 import fr.insarouen.iti.prog.aventure.elements.objets.Objet;
-
 import fr.insarouen.iti.prog.aventure.elements.Activable;
-
 import fr.insarouen.iti.prog.aventure.elements.objets.PiedDeBiche;
-
 import fr.insarouen.iti.prog.aventure.elements.objets.serrurerie.Serrure;
 import fr.insarouen.iti.prog.aventure.elements.objets.serrurerie.Cle;
-
 import fr.insarouen.iti.prog.aventure.elements.ActivationImpossibleAvecObjetException;
-
 import fr.insarouen.iti.prog.aventure.elements.ActivationImpossibleException;
 
-
+import java.io.Serializable;
 
 /**
  * La classe Porte représente une porte qui sépare de pièces v

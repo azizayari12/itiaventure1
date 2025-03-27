@@ -10,6 +10,7 @@ import java.util.Map;
 import java.util.HashMap;
 import java.util.Collection;
 import java.util.Collections;
+import java.io.Serializable;
 
 
 
@@ -18,7 +19,7 @@ import java.util.Collections;
  * Une piece est un element structurel qui possède un nom et un monde.
  */
 
-public class Piece extends ElementStructurel {
+public class Piece extends ElementStructurel{
 
     private Map<String,Objet> objets;
     private Map<String,Vivant> vivants;

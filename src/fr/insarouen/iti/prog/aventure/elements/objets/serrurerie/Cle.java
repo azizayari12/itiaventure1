@@ -6,6 +6,8 @@ import fr.insarouen.iti.prog.aventure.Monde;
 import fr.insarouen.iti.prog.aventure.NomDEntiteDejaUtiliseDansLeMondeException;
 import fr.insarouen.iti.prog.aventure.EntiteDejaDansUnAutreMondeException;
 
+import java.io.Serializable;
+
 public class Cle extends Objet{
     
     protected Cle(String nom, Monde monde) throws NomDEntiteDejaUtiliseDansLeMondeException{

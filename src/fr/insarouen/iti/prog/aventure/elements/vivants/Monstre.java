@@ -22,10 +22,6 @@ import java.util.ArrayList;
 import java.util.Optional;
 import java.util.Collection;
 
-/**
- * La classe Vivant représente un être vivant dans le monde du jeu.
- * Un vivant possède des points de vie, des points de force, une position dans une pièce et peut porter des objets.
- */
 
 public class Monstre extends Vivant implements Executable{
 

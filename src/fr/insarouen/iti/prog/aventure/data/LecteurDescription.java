@@ -4,7 +4,6 @@ import fr.insarouen.iti.prog.aventure.Monde;
 import fr.insarouen.iti.prog.aventure.elements.vivants.Vivant;
 import fr.insarouen.iti.prog.aventure.elements.vivants.JoueurHumain;
 import fr.insarouen.iti.prog.aventure.NomDEntiteDejaUtiliseDansLeMondeException;
-import fr.insarouen.iti.prog.aventure.EntiteDejaDansUnAutreMondeException;
 import fr.insarouen.iti.prog.aventure.elements.structure.Porte;
 import fr.insarouen.iti.prog.aventure.elements.objets.serrurerie.Serrure;
 import fr.insarouen.iti.prog.aventure.elements.objets.serrurerie.Cle;
@@ -12,6 +11,7 @@ import fr.insarouen.iti.prog.aventure.elements.structure.Piece;
 
 import java.util.Scanner;
 import java.io.Reader;
+import java.io.IOException;
 
 
 
@@ -19,7 +19,7 @@ public class LecteurDescription implements Lecteur{
 
     private Monde monde = null;
 
-    public LecteurDescription(Reader reader){
+    public LecteurDescription(Reader reader)throws IOException,NomDEntiteDejaUtiliseDansLeMondeException{
         String nomMonde=null;
         String nomPiece=null;
         String nomPorte = null;

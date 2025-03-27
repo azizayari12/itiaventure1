@@ -4,13 +4,15 @@ import fr.insarouen.iti.prog.aventure.Monde;
 import fr.insarouen.iti.prog.aventure.NomDEntiteDejaUtiliseDansLeMondeException;
 import fr.insarouen.iti.prog.aventure.EntiteDejaDansUnAutreMondeException;
 
+import java.io.Serializable;
+
 /**
  * La classe {@code Entite} représente une entité dans un monde.
  * Chaque entité a un nom et est associée à un monde particulier.
  * Elle permet d'obtenir des informations sur cette entité et de la comparer à d'autres entités.
  */
 
-public abstract class Entite{
+public abstract class Entite implements Serializable{
    
 
     //attributs

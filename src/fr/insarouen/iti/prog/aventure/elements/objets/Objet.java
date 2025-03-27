@@ -1,11 +1,11 @@
 package fr.insarouen.iti.prog.aventure.elements.objets;
 
 import fr.insarouen.iti.prog.aventure.Monde;
-
 import fr.insarouen.iti.prog.aventure.elements.Entite;
-
 import fr.insarouen.iti.prog.aventure.NomDEntiteDejaUtiliseDansLeMondeException;
 import fr.insarouen.iti.prog.aventure.EntiteDejaDansUnAutreMondeException;
+
+import java.io.Serializable;
 
 /**
  * La classe {@code Objet} représente un objet dans le monde du jeu. Elle hérite de la classe
@@ -14,7 +14,7 @@ import fr.insarouen.iti.prog.aventure.EntiteDejaDansUnAutreMondeException;
  * Cette classe permet de définir les caractéristiques d'un objet dans le jeu et de savoir s'il est
  * déplaçable ou non.
  */
-public abstract class Objet extends Entite {
+public abstract class Objet extends Entite{
 
     //attributs
 

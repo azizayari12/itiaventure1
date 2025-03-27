@@ -69,3 +69,7 @@ javac -classpath ./classes -sourcepath ./src -d ./classes ./src/fr/insarouen/iti
 javac -classpath ./classes -sourcepath ./src -d ./classes ./src/fr/insarouen/iti/prog/aventure/data/LecteurDescription.java
 
 javac -classpath ./classes -sourcepath ./src -d ./classes ./src/fr/insarouen/iti/prog/aventure/data/EnregistreurSerialisation.java
+
+javac -classpath ./classes -sourcepath ./src -d ./classes ./src/fr/insarouen/iti/prog/aventure/data/LecteurSerialisation.java
+
+javac -classpath ./classes -sourcepath ./src -d ./classes ./src/fr/insarouen/iti/prog/ClassMain.java
