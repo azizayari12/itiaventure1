@@ -11,4 +11,4 @@ package fr.insarouen.iti.prog.aventure;
  *   <li>SUCCES : Le jeu est terminé avec succès, le joueur a gagné.</li>
  * </ul>
  */
-enum EtatDuJeu {ECHEC, ENCOURS,SUCCES}
+public enum EtatDuJeu {ECHEC, ENCOURS,SUCCES}

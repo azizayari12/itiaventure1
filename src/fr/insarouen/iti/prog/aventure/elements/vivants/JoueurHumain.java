@@ -10,6 +10,11 @@ import fr.insarouen.iti.prog.aventure.elements.structure.ObjetAbsentDeLaPieceExc
 import fr.insarouen.iti.prog.aventure.elements.structure.Piece;
 import fr.insarouen.iti.prog.aventure.elements.structure.PorteFermeException;
 import fr.insarouen.iti.prog.aventure.elements.structure.PorteInexistanteDansLaPieceException;
+import java.util.List;
+import java.util.Arrays;
+import java.util.stream.Collectors;
+import java.lang.reflect.Method;
+import java.lang.reflect.InvocationTargetException;
 
 public class JoueurHumain extends Vivant {
 
@@ -55,7 +60,26 @@ public class JoueurHumain extends Vivant {
 
     @Override
     public void executer() throws ITIAventureException {
+        String[] tokens = this.ordre.split(" ");
+        String commande = "commande" + tokens[0];
 
+        List<String> tokensFiltres = Arrays.stream(tokens)
+                                        .filter(token -> !token.equalsIgnoreCase("avec"))
+                                        .collect(Collectors.toList());
+
+        String[] parametres = new String[tokensFiltres.size() - 1];
+        tokensFiltres.subList(1, tokensFiltres.size()).toArray(parametres);
+
+        Class<?>[] tabString = new Class[parametres.length];
+        Arrays.fill(tabString, String.class);
+        try {
+            Method methode = this.getClass().getDeclaredMethod(commande, tabString);
+            methode.invoke(this, (Object[]) parametres); 
+        } catch (InvocationTargetException e) {
+            throw (ITIAventureException) e.getCause();
+        } catch (Exception e){
+            throw new CommandeImpossiblePourLeVivantException("L'ordre est impossible à executer :" + this.ordre);
+        }
     }
 
 }

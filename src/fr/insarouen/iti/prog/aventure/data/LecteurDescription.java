@@ -8,6 +8,12 @@ import fr.insarouen.iti.prog.aventure.elements.structure.Porte;
 import fr.insarouen.iti.prog.aventure.elements.objets.serrurerie.Serrure;
 import fr.insarouen.iti.prog.aventure.elements.objets.serrurerie.Cle;
 import fr.insarouen.iti.prog.aventure.elements.structure.Piece;
+import fr.insarouen.iti.prog.aventure.EtatDuJeu;
+import fr.insarouen.iti.prog.aventure.conditions.ConditionDeFin;
+import fr.insarouen.iti.prog.aventure.conditions.ConditionDeFinVivantDansPiece;
+import java.util.Collection;
+
+
 
 import java.util.Scanner;
 import java.io.Reader;
@@ -19,6 +25,8 @@ public class LecteurDescription implements Lecteur{
 
     private Monde monde = null;
 
+    private Collection<ConditionDeFin> conditionsDeFin;
+
     public LecteurDescription(Reader reader)throws IOException,NomDEntiteDejaUtiliseDansLeMondeException{
         String nomMonde=null;
         String nomPiece=null;
@@ -26,6 +34,8 @@ public class LecteurDescription implements Lecteur{
         String nomPieceA = null;
         String nomPieceB = null;
         String nomHumain = null;
+        String nomVivant = null;
+        String etat = null;
         int lesPointsDeVie = 0;
         int lesPointsDeForce = 0;
 
@@ -70,6 +80,11 @@ public class LecteurDescription implements Lecteur{
                         nomPiece = scLigne.next();
                         this.creerJoueurHumain(nomHumain,lesPointsDeVie,lesPointsDeForce,nomPiece);
                         break;
+                    case "ConditionDeFinVivantDansPiece":
+                        etat = scLigne.next();
+                        nomVivant = scLigne.next();
+                        nomPiece = scLigne.next();
+                        this.ajouterConditionFin(etat, nomVivant, nomPiece);
                     default:
                         break;
                 }
@@ -138,6 +153,35 @@ public class LecteurDescription implements Lecteur{
         }catch (NomDEntiteDejaUtiliseDansLeMondeException e){
             e.printStackTrace();
         }
+    }
+
+    @Override
+    public Collection<ConditionDeFin> getConditionsDeFin(){
+
+        return this.conditionsDeFin;
+
+    }
+
+    private void ajouterConditionFin(String etat, String nomVivant, String nomPiece){
+        Vivant leVivant = (Vivant)(this.getMonde().getEntite(nomVivant));
+        Piece laPiece = (Piece)(this.getMonde().getEntite(nomPiece));
+        EtatDuJeu lEtat = null;
+
+        switch (etat){
+            case "SUCCES": 
+                lEtat = EtatDuJeu.SUCCES;
+                break;
+            case "ECHEC":
+                lEtat = EtatDuJeu.ECHEC;
+                break;
+            case "ENCOURS":
+                lEtat = EtatDuJeu.ENCOURS;
+                break;
+            default:
+                break;
+        }
+        ConditionDeFinVivantDansPiece laCondition = new ConditionDeFinVivantDansPiece(lEtat, leVivant, laPiece);
+        this.getConditionsDeFin().add(laCondition);
     }
 
 }

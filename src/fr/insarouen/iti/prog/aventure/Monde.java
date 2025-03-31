@@ -32,15 +32,6 @@ public class Monde implements Serializable{
     public Monde(String nom){
         this.nom = nom;
         this.entites = new HashMap<>();
-    }
-
-    //méthodes
-    /**
-     * Retourne le nom du monde.
-     * 
-     * @return Le nom du monde.
-     */
-    public String getNom(){
         return this.nom;
     }
 
