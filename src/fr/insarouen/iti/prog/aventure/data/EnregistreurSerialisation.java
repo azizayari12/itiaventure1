@@ -1,6 +1,5 @@
 package fr.insarouen.iti.prog.aventure.data;
 
-
 import java.io.ObjectOutputStream;
 import fr.insarouen.iti.prog.aventure.Monde;
 import java.io.IOException;

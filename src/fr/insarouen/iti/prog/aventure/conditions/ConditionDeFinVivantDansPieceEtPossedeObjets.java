@@ -11,22 +11,16 @@ import fr.insarouen.iti.prog.aventure.elements.structure.Piece;
 
 public class ConditionDeFinVivantDansPieceEtPossedeObjets extends ConditionDeFin {
 
-
     private Vivant vivant;
-
     private Objet[] objets;
-
     private Piece piece;
-
 
     public ConditionDeFinVivantDansPieceEtPossedeObjets(EtatDuJeu etat, Vivant vivant, Piece piece, Objet ...objets){
 
-    
         super(etat);
         this.vivant=vivant;
         this.piece=piece;
         this.objets=objets;
-
 
     }
 
@@ -44,9 +38,5 @@ public class ConditionDeFinVivantDansPieceEtPossedeObjets extends ConditionDeFin
         }else {
             return EtatDuJeu.ENCOURS;
         }
-
-    }
-
-
-    
+    }   
 }

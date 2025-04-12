@@ -4,6 +4,8 @@ import fr.insarouen.iti.prog.aventure.elements.Entite;
 import java.util.Map;
 import java.util.HashMap;
 import java.io.Serializable;
+import java.util.Collection;
+import fr.insarouen.iti.prog.aventure.elements.Executable;
 
 /**
  * La classe {@code Monde} représente un monde dans lequel des entités peuvent exister.
@@ -32,8 +34,18 @@ public class Monde implements Serializable{
     public Monde(String nom){
         this.nom = nom;
         this.entites = new HashMap<>();
+    }
+
+    /**
+     * Récupère le nom du monde.
+     * 
+     * @return Le nom du monde.
+     */
+    public String getNom(){
         return this.nom;
     }
+
+
 
     /**
      * Récupère une entité par son nom dans le monde.
@@ -45,6 +57,20 @@ public class Monde implements Serializable{
         
         return this.entites.get(nom);
         
+    }
+
+
+    /**
+     * Renvoie une nouvelle collection contenant toutes les entites du monde.
+     *
+     * @return Une collection contenant les entites du monde.
+     */
+    public Collection<Entite> getEntites(){
+        Map<String,Entite> entitesTemp = new HashMap<>();
+        for (Entite e : this.entites.values()){
+            entitesTemp.put(e.getNom(),e);
+        }
+        return entitesTemp.values();
     }
 
     /**
@@ -93,5 +119,10 @@ public class Monde implements Serializable{
         return nom;
 
     }
+
+    public Collection<Executable> getExecutables() {
+        return entites.values().stream().filter(a -> a instanceof Executable).map(elt -> (Executable) elt).toList();
+    }
+
 
 }

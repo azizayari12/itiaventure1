@@ -150,5 +150,23 @@ public class Porte extends ElementStructurel implements Activable{
         return this.serrure;
     }
 
+    public String toString(){
+        String etatStr = null;
+        switch (this.getEtat()){
+            case Etat.FERME : 
+                etatStr = "fermee";
+                break;
+            case Etat.OUVERT : 
+                etatStr = "ouverte";
+                break;
+            case Etat.VERROUILLE : 
+                etatStr = "verouillee";
+                break;
+            default:
+                break;   
+        }
+        return String.format("%s, etat : %s", super.toString(),etatStr);
+    } 
+
 }
 

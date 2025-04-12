@@ -13,19 +13,16 @@ import fr.insarouen.iti.prog.aventure.conditions.ConditionDeFin;
 import fr.insarouen.iti.prog.aventure.conditions.ConditionDeFinVivantDansPiece;
 import java.util.Collection;
 
-
-
 import java.util.Scanner;
 import java.io.Reader;
 import java.io.IOException;
-
+import java.util.ArrayList;
 
 
 public class LecteurDescription implements Lecteur{
 
     private Monde monde = null;
-
-    private Collection<ConditionDeFin> conditionsDeFin;
+    private Collection<ConditionDeFin> conditionsDeFin = new ArrayList<>();
 
     public LecteurDescription(Reader reader)throws IOException,NomDEntiteDejaUtiliseDansLeMondeException{
         String nomMonde=null;

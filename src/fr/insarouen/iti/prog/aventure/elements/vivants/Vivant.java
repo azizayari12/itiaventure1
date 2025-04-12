@@ -199,12 +199,12 @@ public abstract class Vivant extends Entite implements Executable{
      */
    
     public String toString(){
-        String ch1="";
+        String objetsDuVivantStr="";
         for (String elt : this.objet.keySet()){
-            ch1=ch1+" "+ elt ;
+            objetsDuVivantStr = objetsDuVivantStr+" "+ elt ;
         }
 
-        return String.format("%s : point de vie : %d, point de force : %d, piece : %s, objets : %s", super.toString(), this.pointVie, this.pointForce, this.piece.getNom().toString(),ch1);
+        return String.format("%s : \nobjets portés : %s \npoints de vie : %d \npoints de force : %d \nla piece du vivant : %s", super.toString(), objetsDuVivantStr, this.pointVie, this.pointForce, this.piece.toString());
     }
 
 

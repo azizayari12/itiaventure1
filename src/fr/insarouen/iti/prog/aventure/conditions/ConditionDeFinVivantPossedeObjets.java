@@ -9,19 +9,14 @@ import fr.insarouen.iti.prog.aventure.elements.objets.Objet;
 
 public class ConditionDeFinVivantPossedeObjets extends ConditionDeFin {
 
-
     private Vivant vivant;
-
     private Objet[] objets;
-
 
     public ConditionDeFinVivantPossedeObjets(EtatDuJeu etat, Vivant vivant, Objet ...objets){
 
-    
         super(etat);
         this.vivant=vivant;
         this.objets=objets;
-
 
     }
 

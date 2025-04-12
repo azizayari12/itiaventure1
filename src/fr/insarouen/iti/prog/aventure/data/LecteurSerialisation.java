@@ -17,8 +17,7 @@ public class LecteurSerialisation implements Lecteur{
     private ObjectInputStream ois;
     
 
-    public LecteurSerialisation(ObjectInputStream ois) throws ClassNotFoundException,IOException{
-        
+    public LecteurSerialisation(ObjectInputStream ois) throws ClassNotFoundException,IOException{    
         this.ois=ois;
     }
 
@@ -41,7 +40,7 @@ public class LecteurSerialisation implements Lecteur{
     
         try {
             Collection<ConditionDeFin> conditionsDeFin = null;
-            conditionsDeFin=(Collection<ConditionDeFin>)this.ois.readObject();
+            conditionsDeFin = (Collection<ConditionDeFin>)this.ois.readObject();
             return conditionsDeFin;
         } catch(IOException e){
             e.printStackTrace();
@@ -50,5 +49,4 @@ public class LecteurSerialisation implements Lecteur{
         }
         return null;
     }
-
 }

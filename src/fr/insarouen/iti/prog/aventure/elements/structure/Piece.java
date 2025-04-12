@@ -229,21 +229,21 @@ public class Piece extends ElementStructurel{
 
     public String toString(){
 
-        String ch1="";
+        String objetsStr="";
         for (String elt : this.objets.keySet()){
-            ch1=ch1+" "+elt;
+            objetsStr=objetsStr+" "+elt;
         }
-        String ch2="";
+        String vivantsStr="";
         for (String elt : this.vivants.keySet()){
-            ch2=ch2+" "+elt ;
+            vivantsStr=vivantsStr+" "+elt;
         }
 
-        String ch3="";
-        for (String elt : this.portes.keySet()){
-            ch3=ch3+" "+elt ;
+        String portesStr="";
+        for (Porte elt : this.portes.values()){
+            portesStr=portesStr+" "+elt.toString();
         }
 
-        return String.format("%s : %s | %s | %s",super.toString(),ch1,ch2,ch3);
+        return String.format("la piece : %s \nles objets de la piece : %s \nles vivants de la piece : %s \nles portes de la piece : %s",super.toString(),objetsStr,vivantsStr,portesStr);
 
     }
 
