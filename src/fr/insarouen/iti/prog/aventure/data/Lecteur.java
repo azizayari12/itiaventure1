@@ -6,7 +6,7 @@ import fr.insarouen.iti.prog.aventure.conditions.ConditionDeFin;
 
 public interface Lecteur{
 
-    Monde getMonde();
+    public Monde getMonde();
 
-    Collection<ConditionDeFin> getConditionsDeFin();
+    public Collection<ConditionDeFin> getConditionsDeFin();
 }

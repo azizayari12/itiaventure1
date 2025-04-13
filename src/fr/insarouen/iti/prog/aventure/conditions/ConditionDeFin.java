@@ -12,7 +12,6 @@ public abstract class ConditionDeFin implements Serializable{
 
     public ConditionDeFin(EtatDuJeu etat){
 
-    
         this.etat=etat;
 
     }
@@ -22,7 +21,5 @@ public abstract class ConditionDeFin implements Serializable{
     }
 
     public abstract EtatDuJeu verifierCondition();
-
-
-    
+ 
 }

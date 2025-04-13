@@ -121,7 +121,7 @@ public class Monde implements Serializable{
     }
 
     public Collection<Executable> getExecutables() {
-        return entites.values().stream().filter(a -> a instanceof Executable).map(elt -> (Executable) elt).toList();
+        return this.entites.values().stream().filter(a -> a instanceof Executable).map(elt -> (Executable) elt).toList();
     }
 
 

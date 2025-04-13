@@ -22,6 +22,7 @@ public class EnregistreurSerialisation implements Enregistreur{
 
         this.oos.writeObject(monde);
         this.oos.writeObject(conditionsDeFin);
+        this.oos.close();
     }
 
 }

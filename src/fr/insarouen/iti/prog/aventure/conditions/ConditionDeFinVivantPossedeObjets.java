@@ -34,9 +34,5 @@ public class ConditionDeFinVivantPossedeObjets extends ConditionDeFin {
         }else {
             return EtatDuJeu.ENCOURS;
         }
-
     }
-
-
-    
 }

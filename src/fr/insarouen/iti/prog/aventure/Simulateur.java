@@ -21,7 +21,7 @@ public class Simulateur{
     }
 
     public EtatDuJeu executerUnTour(){
-        if (this.etat == EtatDuJeu.ENCOURS){
+        if (this.etat.equals(EtatDuJeu.ENCOURS)){
             Scanner sc = null;
             String lOrdre = null;
             for (JoueurHumain unJoueurHumain : this.monde.getExecutables().stream().filter(elt -> elt instanceof JoueurHumain).map(elt -> (JoueurHumain) elt).toList()){
@@ -44,12 +44,18 @@ public class Simulateur{
                     this.etat = uneCondition.verifierCondition();
                 }
             }
+            if(this.etat == EtatDuJeu.SUCCES){
+                System.out.println("\nPartie terminée : Bravo, vous avez gagné!\n");
+            }
+            if(this.etat == EtatDuJeu.ECHEC){
+                System.out.println("\nPartie terminée : Dommage, vous avez perdu!\n");
+            }
         }
         return this.etat;
     }
 
     public void executerJusquALaFin(){
-        while (this.etat == EtatDuJeu.ENCOURS){
+        while (this.etat.equals(EtatDuJeu.ENCOURS)){
             this.executerUnTour();
         }
     }

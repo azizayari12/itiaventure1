@@ -15,7 +15,6 @@ public class ConditionDeFinVivantDansPiece extends ConditionDeFin {
 
     public ConditionDeFinVivantDansPiece(EtatDuJeu etat, Vivant vivant, Piece piece){
 
-    
         super(etat);
         this.vivant=vivant;
         this.piece=piece;
@@ -30,9 +29,5 @@ public class ConditionDeFinVivantDansPiece extends ConditionDeFin {
         }else {
             return EtatDuJeu.ENCOURS;
         }
-
     }
-
-
-    
 }
