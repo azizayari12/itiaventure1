@@ -48,7 +48,17 @@ public class LecteurSerialisation implements Lecteur{
         if (!(conditionsObj instanceof List)) {
             throw new ClassNotFoundException("L'objet lu n'est pas une List");
         }
-        this.conditions = (List<ConditionDeFin>) conditionsObj;
+        List<?> lConditions = (List)conditionsObj;
+        List<ConditionDeFin> lConditionsVerif = new ArrayList<>();
+        for(Object o : lConditions){
+            if(!(o instanceof ConditionDeFin)){
+                throw new ClassNotFoundException("La liste lue ne contient pas des objets de type ConditionDeFin");
+            } else{
+                lConditionsVerif.add((ConditionDeFin)o);
+            }
+        }
+        this.conditions = lConditionsVerif;
+
         ois.close();
     }
 
