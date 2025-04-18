@@ -15,7 +15,7 @@ import fr.insarouen.iti.prog.aventure.elements.ActivationImpossibleException;
 import java.io.Serializable;
 
 /**
- * La classe Porte représente une porte qui sépare de pièces v
+ * La classe Porte représente une porte qui sépare deux pièces.
  * Une porte  possède un nom, un monde, sépare deux pièces et peut possèder une serrure si elle est verouillée.
  */
 

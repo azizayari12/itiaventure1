@@ -25,6 +25,10 @@ import java.util.Collection;
 
 
 
+/**
+ * La classe LecteurSerialisation permet de lire un monde et ses conditions de fin
+ * 
+ */
 
 public class LecteurSerialisation implements Lecteur{
 
@@ -34,7 +38,15 @@ public class LecteurSerialisation implements Lecteur{
     private List<ConditionDeFin> conditions;
 
     
-
+    /**
+     * Construit un LecteurSerialisation à partir d'un flux d'entrée d'objets sérialisés.
+     * 
+     *
+     *
+     * @param ois Le flux d'entrée contenant les objets sérialisés.
+     * @throws ClassNotFoundException Si le contenu lu ne correspond pas aux classes attendues.
+     * @throws IOException Si une erreur d'entrée/sortie survient lors de la lecture du flux.
+     */
     public LecteurSerialisation(ObjectInputStream ois) throws ClassNotFoundException,IOException{    
         this.ois = ois;
 
@@ -62,11 +74,23 @@ public class LecteurSerialisation implements Lecteur{
         ois.close();
     }
 
+      /**
+     * Retourne le monde chargé à partir du flux sérialisé.
+     *
+     * @return Le monde du jeu.
+     */
+
     @Override
     public Monde getMonde(){
         return this.monde;
     }
 
+     /**
+     * Retourne les conditions de fin associées au monde.
+     *
+     * @return Une collection des conditions de fin du jeu.
+     */
+    
     @Override 
     public Collection<ConditionDeFin> getConditionsDeFin(){
         return this.conditions;

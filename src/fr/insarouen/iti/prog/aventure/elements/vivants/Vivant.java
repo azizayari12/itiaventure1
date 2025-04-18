@@ -207,6 +207,14 @@ public abstract class Vivant extends Entite implements Executable{
         return String.format("%s : \nobjets portés : %s \npoints de vie : %d \npoints de force : %d \nla piece du vivant : %s", super.toString(), objetsDuVivantStr, this.pointVie, this.pointForce, this.piece.toString());
     }
 
+    /**
+     * Permet au vivant de franchir une porte.
+     *
+     *
+     * @param porte La porte à franchir.
+     * @throws PorteInexistanteDansLaPieceException si la porte n'est pas présente dans la pièce actuelle.
+     * @throws PorteFermeException si la porte est fermée.
+     */
 
     public void franchir(Porte porte)throws PorteInexistanteDansLaPieceException,PorteFermeException{
         if (!this.piece.aLaPorte(porte)){
@@ -217,6 +225,16 @@ public abstract class Vivant extends Entite implements Executable{
         }
         porte.getPieceAutreCote(this.piece).entrer(this);
     }
+
+
+    /**
+     * Permet au vivant de franchir une porte par son nom.
+     * 
+     *
+     * @param nomPorte Le nom de la porte à franchir.
+     * @throws PorteInexistanteDansLaPieceException si la porte n'est pas présente dans la pièce actuelle.
+     * @throws PorteFermeException si la porte est fermée.
+     */
 
     public void franchir(String nomPorte)throws PorteInexistanteDansLaPieceException, PorteFermeException{
 
@@ -230,22 +248,52 @@ public abstract class Vivant extends Entite implements Executable{
         
     }
 
+    /**
+     * Retourne le nombre de points de vie du vivant.
+     *
+     * @return Les points de vie.
+     */
+
     public int getPointVie(){
         return this.pointVie;
     }
+
+    /**
+     * Modifie les points de vie du vivant.
+     *
+     * @param pv Le nouveau nombre de points de vie.
+     */
 
     public void setPointVie(int pv){
         this.pointVie = pv;
     }
 
+    /**
+     * Retourne les points de force du vivant.
+     *
+     * @return Les points de force.
+     */
+
     public int getPointForce(){
         return this.pointForce;
     }
+
+    /**
+     * Modifie les points de force du vivant.
+     *
+     * @param pf Le nouveau nombre de points de force.
+     */
 
     public void setPointForce(int pf){
         this.pointForce = pf;
     }
 
+    /**
+     * Indique si le vivant est mort.
+     *
+     * @return true si les points de vie sont inférieurs ou égaux à 0, sinon false.
+     */
+    
     public boolean estMort(){
         return (this.getPointVie() <= 0);
     }

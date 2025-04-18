@@ -7,7 +7,10 @@ import java.util.Scanner;
 import fr.insarouen.iti.prog.aventure.elements.vivants.JoueurHumain;
 import fr.insarouen.iti.prog.aventure.elements.Executable;
 
-
+/**
+ * La classe Simulateur permet de gérer l'exécution d'une partie dans le monde du jeu.
+ *
+ */
 
 public class Simulateur{
 
@@ -15,10 +18,24 @@ public class Simulateur{
     private Monde monde = null;
     private Collection<ConditionDeFin> conditionsDeFin= null;
 
+    /**
+     * Constructeur du simulateur.
+     *
+     * @param monde Le monde dans lequel la simulation se déroule.
+     * @param conditionsDeFin La liste des conditions de fin du jeu.
+     */
+
     public Simulateur(Monde monde, Collection<ConditionDeFin> conditionsDeFin){
         this.monde = monde;
         this.conditionsDeFin = conditionsDeFin;
     }
+
+    /**
+     * Exécute un tour de jeu.
+     * 
+     *
+     * @return L'état actuel du jeu après le tour (ENCOURS, SUCCES, ou ECHEC).
+     */
 
     public EtatDuJeu executerUnTour(){
         if (this.etat.equals(EtatDuJeu.ENCOURS)){
@@ -53,6 +70,10 @@ public class Simulateur{
         }
         return this.etat;
     }
+    
+    /**
+     * Exécute la simulation complète du jeu jusqu'à ce qu'une condition de fin soit atteinte.
+     */
 
     public void executerJusquALaFin(){
         while (this.etat.equals(EtatDuJeu.ENCOURS)){
