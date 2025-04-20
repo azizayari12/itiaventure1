@@ -6,6 +6,11 @@ import fr.insarouen.iti.prog.aventure.elements.structure.Piece;
 import fr.insarouen.iti.prog.aventure.EtatDuJeu;
 
 
+/**
+ * Condition de fin vérifiant si un Vivant se trouve dans une Piece.
+ *
+ * 
+ */
 
 public class ConditionDeFinVivantDansPiece extends ConditionDeFin {
 
@@ -20,6 +25,12 @@ public class ConditionDeFinVivantDansPiece extends ConditionDeFin {
         this.piece=piece;
 
     }
+
+    /**
+     * Vérifie si le vivant est dans la pièce spécifiée.
+     *
+     * @return l'état de jeu défini si la condition est remplie.
+     */
 
     @Override
     public EtatDuJeu verifierCondition(){

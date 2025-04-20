@@ -8,6 +8,12 @@ import fr.insarouen.iti.prog.aventure.elements.structure.Piece;
 
 
 
+/**
+ * Condition de fin vérifiant si un Vivant se trouve dans une Piece
+ * et possède tous les objets spécifiés.
+ * Si le vivant est bien dans la pièce et possède tous les objets, alors
+ * l'état du jeu défini est retourné. Sinon, EtatDuJeu est renvoyé.
+ */
 
 public class ConditionDeFinVivantDansPieceEtPossedeObjets extends ConditionDeFin {
 
@@ -23,6 +29,12 @@ public class ConditionDeFinVivantDansPieceEtPossedeObjets extends ConditionDeFin
         this.objets=objets;
 
     }
+
+    /**
+     * Vérifie si le vivant est dans la pièce et possède tous les objets requis.
+     *
+     * @return l'état du jeu défini si la condition est remplie, sinon EtatDuJeu Encours.
+     */
 
     @Override
     public EtatDuJeu verifierCondition(){

@@ -33,6 +33,14 @@ import java.util.Collection;
 
 
 
+/**
+ * La classe LecteurDescription permet de lire la description textuelle d’un monde
+ * et d’en construire dynamiquement les entités (monde, pièces, portes, joueurs, etc.)
+ * à partir d’un flux de caractères.
+ *
+ *
+ */
+
 public class LecteurDescription implements Lecteur{
 
     private Monde monde = null;
@@ -86,16 +94,30 @@ public class LecteurDescription implements Lecteur{
         sc.close();
     }
 
-
+    /**
+     * Retourne le monde construit à partir de la description.
+     * 
+     * @return le monde lu.
+     */
     @Override
     public Monde getMonde(){
         return this.monde;
     }
 
+    /**
+     * crée le monde à partir du nom donné
+     * 
+     * @param nom du monde
+     */
     private void creerMonde(String nom){
         this.monde = new Monde(nom);
     }
 
+    /**
+     * crée la pièce
+     * 
+     * @param nom de la pièce
+     */
     private void creerPiece(String nom){
         try{
             Piece piece = new Piece(nom,this.getMonde());
@@ -103,6 +125,8 @@ public class LecteurDescription implements Lecteur{
             e.printStackTrace();
         }
     }
+
+
 
     private void creerPorteSerrure(String nom, String pieceA, String pieceB){
         
@@ -116,6 +140,13 @@ public class LecteurDescription implements Lecteur{
         }
     }
 
+
+    /**
+     * Crée une porte avec serrure entre deux pièces.
+     * @param nom le nom de la porte
+     *@param pieceA la première pièce
+     * @param pieceB la deuxième pièce
+    */ 
     private void creerPorte(String nom, String pieceA, String pieceB){
         
         try{
@@ -126,6 +157,12 @@ public class LecteurDescription implements Lecteur{
             e.printStackTrace();
         }
     }
+
+    /**
+     * Crée une clé correspondant à une porte et la dépose dans une pièce.
+     * @param nomPorte le nom de la porte
+     * @param nomPiece le nom de la pièce où déposer la clé
+    */
 
     private void creerUneCle(String nomPorte, String nomPiece){
         try{
@@ -139,6 +176,13 @@ public class LecteurDescription implements Lecteur{
         }
     }
     
+    /**
+     * Crée un joueur humain avec les paramètres donnés et l'ajoute au monde.
+     * @param nomHumain le nom du joueur
+     * @param lesPointsDeVie les points de vie
+     * @param lesPointsDeForce les points de force
+     * @param nomPiece le nom de la pièce où se trouve le joueur
+    */
     private void creerJoueurHumain(String nomHumain, int lesPointsDeVie, int lesPointsDeForce,String nomPiece){
         try{
             Piece laPiece = (Piece)(this.getMonde().getEntite(nomPiece));
@@ -148,12 +192,25 @@ public class LecteurDescription implements Lecteur{
         }
     }
 
+    /**
+     * retourne les conditions de fin.
+     *
+     * @return retourne une collection de ConditionsDeFin.
+     * 
+    */
+
     @Override
     public Collection<ConditionDeFin> getConditionsDeFin(){
 
         return this.conditionsDeFin;
 
     }
+
+    /**
+     * Renvoie l'état du jeu correspondant à une chaîne de caractères.
+     * @param etatStr la chaîne représentant l'étaT
+     * @return l'état du jeu correspondant, ou null si inconnu
+    */
 
     private EtatDuJeu getEtat(String etatStr){
         switch(etatStr){
@@ -168,7 +225,12 @@ public class LecteurDescription implements Lecteur{
         }
     }
 
-
+    /**
+     * Ajoute une condition : un vivant doit être dans une pièce donnée.
+     * @param etat l'état du jeu à associer à la condition
+     * @param nomVivant le nom du vivant concerné
+     * @param nomPiece le nom de la pièce concernée
+    */
     private void ajouterConditionVivantDansPiece(String etat, String nomVivant, String nomPiece){
         Vivant leVivant = (Vivant)(this.getMonde().getEntite(nomVivant));
         Piece laPiece = (Piece)(this.getMonde().getEntite(nomPiece));
@@ -177,6 +239,10 @@ public class LecteurDescription implements Lecteur{
         this.getConditionsDeFin().add(laCondition);
     }
 
+    /**
+     * Ajoute une condition  : un vivant doit être dans une pièce donnée et posséder certains objets.
+     * @param ligneScanner le scanner contenant les paramètres de la condition
+    */
     private void ajouterConditionVivantDansPieceEtPossedeObjets(Scanner ligneScanner){
         EtatDuJeu etat = this.getEtat(ligneScanner.next());
         Vivant vivant = (Vivant)this.monde.getEntite(ligneScanner.next());          
@@ -189,12 +255,21 @@ public class LecteurDescription implements Lecteur{
         this.conditionsDeFin.add(new ConditionDeFinVivantDansPieceEtPossedeObjets(etat, vivant, piece, tabObj));
     }
 
+    /**
+     * Ajoute une condition de fin : un vivant doit être mort.
+     * @param etatStr l'état du jeu à associer à la condition
+     * @param vivantStr le nom du vivant concerné
+    */
     private void ajouterConditionVivantMort(String etatStr, String vivantStr){
         EtatDuJeu etat = this.getEtat(etatStr);
         Vivant vivant = (Vivant)this.monde.getEntite(vivantStr);
         this.conditionsDeFin.add(new ConditionDeFinVivantMort(etat, vivant));
     }
 
+    /**
+     * Ajoute une condition de fin : un vivant doit posséder certains objets.
+     * @param sc le scanner contenant les paramètres de la condition
+    */
     private void ajouterConditionVivantPossedeObjets(Scanner ligneScanner){
         EtatDuJeu etat = this.getEtat(ligneScanner.next());
         Vivant vivant = (Vivant)this.monde.getEntite(ligneScanner.next());          

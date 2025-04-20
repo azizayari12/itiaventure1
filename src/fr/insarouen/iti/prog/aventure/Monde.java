@@ -8,7 +8,7 @@ import java.util.Collection;
 import fr.insarouen.iti.prog.aventure.elements.Executable;
 
 /**
- * La classe {@code Monde} représente un monde dans lequel des entités peuvent exister.
+ * La classe Monde représente un monde dans lequel des entités peuvent exister.
  * Elle permet de gérer une collection d'entités et d'effectuer des opérations comme
  * ajouter une entité ou récupérer une entité par son nom.
  */
